@@ -137,3 +137,19 @@ test("animated character frames sit exactly on top of each other", async ({ page
     for (const offset of offsets) expect(offset).toBeLessThan(1);
   }
 });
+
+test("project screenshots open in an accessible enlarged modal", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const zoomButton = page.locator('#projects button[aria-label^="Enlarge screenshot"]').first();
+  await zoomButton.click();
+
+  const dialog = page.locator("#projects dialog[open]");
+  await expect(dialog).toBeVisible();
+
+  const { violations } = await new AxeBuilder({ page }).include("#projects dialog[open]").analyze();
+  expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+
+  await dialog.locator('button[aria-label="Close preview"]').click();
+  await expect(dialog).toBeHidden();
+});

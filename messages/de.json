@@ -118,6 +118,8 @@
     "backend": "Backend-Repo",
     "frontend": "Frontend-Repo",
     "screensLabel": "Screenshots",
+    "zoom": "Screenshot vergrößern",
+    "close": "Vorschau schließen",
     "laptopAlt": "Anime-Aleksandra tippt auf einem Laptop",
     "items": {
       "shadowbox": {
@@ -153,24 +155,6 @@
           "vacancy": {
             "label": "Stellendetails",
             "alt": "Detailansicht einer Stelle in GoWork mit Anforderungen und Statistiken"
-          }
-        }
-      },
-      "site": {
-        "title": "Diese Website",
-        "body": "Portfolio und dreisprachiger MDX-Blog mit Next.js, strikter nonce-basierter CSP pro Request, gehärteten Security-Headern, ohne Cookies, ohne Drittanbieter-Skripte und mit automatisierten Playwright- & axe-Barrierefreiheitstests.",
-        "screens": {
-          "hero": {
-            "label": "Startbereich",
-            "alt": "Hero-Bereich von seredkina.dev mit Illustration und TryHackMe-Statistiken"
-          },
-          "stack": {
-            "label": "Stack & Erfahrung",
-            "alt": "Tech-Stack-Karten und Erfahrungs-Timeline auf seredkina.dev"
-          },
-          "ctf": {
-            "label": "CTF",
-            "alt": "Capture-the-Flag-Wettbewerbe und Zertifikate auf seredkina.dev"
           }
         }
       }

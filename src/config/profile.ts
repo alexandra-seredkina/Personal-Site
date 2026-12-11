@@ -270,16 +270,6 @@ export const projects = [
       { id: "vacancy", src: "/projects/gowork-vacancy.webp", width: 1280, height: 800 },
     ],
   },
-  {
-    id: "site",
-    tags: ["Next.js", "Strict CSP", "i18n", "a11y", "Playwright"],
-    links: [],
-    screens: [
-      { id: "hero", src: "/projects/site-hero.webp", width: 1280, height: 800 },
-      { id: "stack", src: "/projects/site-stack.webp", width: 1280, height: 800 },
-      { id: "ctf", src: "/projects/site-ctf.webp", width: 1280, height: 800 },
-    ],
-  },
 ] as const;
 
 export type ProjectId = (typeof projects)[number]["id"];
