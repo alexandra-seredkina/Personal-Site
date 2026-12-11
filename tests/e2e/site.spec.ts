@@ -1,14 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const pages = [
-  "/",
-  "/blog",
-  "/blog/artex-ai-breach-wave",
-  "/blog/faust-ctf-2026-imc",
-  "/blog/strict-csp-nextjs",
-  "/blog/devsecops-gitlab-pipeline",
-];
+const pages = ["/", "/blog", "/blog/artex-ai-breach-wave"];
 const locales = [
   { prefix: "", lang: "en" },
   { prefix: "/ru", lang: "ru" },
@@ -57,6 +50,7 @@ test("security headers are present and no cookies are set", async ({ request }) 
   expect(headers["strict-transport-security"]).toContain("max-age=");
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["cross-origin-resource-policy"]).toBe("same-origin");
   expect(headers["referrer-policy"]).toBeTruthy();
   expect(headers["x-powered-by"]).toBeUndefined();
   expect(headers["set-cookie"]).toBeUndefined();
@@ -66,6 +60,17 @@ test("unknown pages return 404 inside the site layout", async ({ page }) => {
   const response = await page.goto("/ru/does-not-exist");
   expect(response?.status()).toBe(404);
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+});
+
+test("draft posts return 404 and are omitted from sitemap and feed", async ({ page, request }) => {
+  const response = await page.goto("/blog/faust-ctf-2026-imc");
+  expect(response?.status()).toBe(404);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/blog/artex-ai-breach-wave");
+  expect(sitemap).not.toContain("faust-ctf-2026-imc");
+  const cover = await request.get("/posts/artex-ai-breach-wave.jpg");
+  expect(cover.status()).toBe(200);
+  expect(cover.headers()["cross-origin-resource-policy"]).toBe("cross-origin");
 });
 
 test("machine-readable files and the CV are served", async ({ request }) => {

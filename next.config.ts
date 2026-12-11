@@ -33,7 +33,16 @@ const nextConfig: NextConfig = {
     const headers = site.noindex
       ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
       : securityHeaders;
-    return [{ source: "/:path*", headers }];
+    return [
+      { source: "/:path*", headers },
+      {
+        // Allow external platforms (Habr, Dev.to, social previews, crawlers) to embed post covers,
+        // OpenGraph cards, icons, feeds and sitemaps across origins.
+        source:
+          "/:path(posts/.*|opengraph-image|logo\\.png|icon\\.png|apple-icon\\.png|sitemap\\.xml|robots\\.txt|feed\\.xml)",
+        headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }],
+      },
+    ];
   },
 };
 
