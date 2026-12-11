@@ -115,15 +115,64 @@
     "eyebrow": "projects",
     "title": "Things I've built",
     "source": "Source code",
+    "backend": "Backend repo",
+    "frontend": "Frontend repo",
+    "screensLabel": "Screenshots",
     "laptopAlt": "Anime-style Aleksandra typing on a laptop",
     "items": {
       "shadowbox": {
         "title": "ShadowBox",
-        "body": "A self-hosted anonymous e-mail service: NestJS API, PostgreSQL, Dockerised deployment behind Nginx with automated TLS."
+        "body": "Self-hosted zero-knowledge anonymous e-mail service with per-site aliases and no phone requirement. Postfix encrypts inbound mail on arrival with X25519 / XChaCha20-Poly1305 while Argon2id + WebCrypto keys stay strictly in the browser.",
+        "screens": {
+          "inbox": {
+            "label": "Inbox",
+            "alt": "ShadowBox three-pane encrypted mailbox showing folders, message list with phishing badges, and an open e-mail"
+          },
+          "phishing": {
+            "label": "Anti-phishing",
+            "alt": "ShadowBox phishing warning explaining a disguised link before the user can click it"
+          },
+          "aliases": {
+            "label": "Aliases",
+            "alt": "ShadowBox address manager with separate temporary and permanent e-mail aliases per website"
+          }
+        }
+      },
+      "gowork": {
+        "title": "GoWork",
+        "body": "International hiring platform across 6 locales (including Arabic RTL) for candidates and recruiters. RBAC/IDOR-hardened NestJS + Prisma API paired with an SSR Next.js frontend using HttpOnly JWT cookies, CSRF protection and strict CSP.",
+        "screens": {
+          "catalog": {
+            "label": "Catalog",
+            "alt": "GoWork SSR job vacancies catalog with keyword search, filters and multi-currency salary ranges"
+          },
+          "pipeline": {
+            "label": "Pipeline",
+            "alt": "GoWork employer applications pipeline with candidate cover letters and hiring status controls"
+          },
+          "vacancy": {
+            "label": "Vacancy",
+            "alt": "GoWork structured vacancy detail page showing responsibilities, requirements and response metrics"
+          }
+        }
       },
       "site": {
         "title": "This website",
-        "body": "Next.js with a strict nonce-based CSP, hardened security headers, zero cookies, zero third-party scripts and automated accessibility tests."
+        "body": "Next.js portfolio and trilingual MDX blog with a strict per-request nonce CSP, hardened security headers, zero cookies, zero third-party scripts and automated Playwright + axe accessibility tests.",
+        "screens": {
+          "hero": {
+            "label": "Hero",
+            "alt": "Hero section of seredkina.dev with animated security icons and TryHackMe statistics"
+          },
+          "stack": {
+            "label": "Stack & XP",
+            "alt": "Security and engineering tech stack cards and work experience timeline on seredkina.dev"
+          },
+          "ctf": {
+            "label": "CTF",
+            "alt": "Capture the Flag competition cards, rankings and certificates on seredkina.dev"
+          }
+        }
       }
     }
   },

@@ -115,15 +115,64 @@
     "eyebrow": "projekte",
     "title": "Was ich gebaut habe",
     "source": "Quellcode",
+    "backend": "Backend-Repo",
+    "frontend": "Frontend-Repo",
+    "screensLabel": "Screenshots",
     "laptopAlt": "Anime-Aleksandra tippt auf einem Laptop",
     "items": {
       "shadowbox": {
         "title": "ShadowBox",
-        "body": "Ein selbst gehosteter anonymer E-Mail-Dienst: NestJS-API, PostgreSQL, Docker-Deployment hinter Nginx mit automatischem TLS."
+        "body": "Selbst gehosteter anonymer Zero-Knowledge-E-Mail-Dienst mit eigenen Aliasen pro Website und ohne Telefonnummer. Postfix verschlüsselt eingehende Mails sofort mit X25519 / XChaCha20-Poly1305, während Argon2id- und WebCrypto-Schlüssel ausschließlich im Browser bleiben.",
+        "screens": {
+          "inbox": {
+            "label": "Posteingang",
+            "alt": "Dreispaltiges verschlüsseltes Postfach von ShadowBox mit Ordnern, Phishing-Markierungen und geöffneter Nachricht"
+          },
+          "phishing": {
+            "label": "Anti-Phishing",
+            "alt": "Phishing-Warnung in ShadowBox mit Prüfung verschleierter Ziel-Domains"
+          },
+          "aliases": {
+            "label": "Aliase",
+            "alt": "Adressverwaltung in ShadowBox mit separaten E-Mail-Aliasen für jede Website"
+          }
+        }
+      },
+      "gowork": {
+        "title": "GoWork",
+        "body": "Internationale Recruiting-Plattform in 6 Sprachen (inkl. Arabisch mit RTL) für Bewerbende und Unternehmen. Gegen IDOR gehärtete NestJS- & Prisma-API mit RBAC sowie ein SSR-Frontend in Next.js mit HttpOnly-JWT-Cookies, CSRF-Schutz und strikter CSP.",
+        "screens": {
+          "catalog": {
+            "label": "Stellenmarkt",
+            "alt": "SSR-Stellenkatalog von GoWork mit Echtzeitsuche, Filtern und Gehaltsspannen"
+          },
+          "pipeline": {
+            "label": "Bewerbungen",
+            "alt": "Bewerbungs-Pipeline für Arbeitgeber in GoWork mit Anschreiben und Statusverwaltung"
+          },
+          "vacancy": {
+            "label": "Stellendetails",
+            "alt": "Detailansicht einer Stelle in GoWork mit Anforderungen und Statistiken"
+          }
+        }
       },
       "site": {
         "title": "Diese Website",
-        "body": "Next.js mit strikter nonce-basierter CSP, gehärteten Security-Headern, ohne Cookies, ohne Drittanbieter-Skripte und mit automatisierten Barrierefreiheitstests."
+        "body": "Portfolio und dreisprachiger MDX-Blog mit Next.js, strikter nonce-basierter CSP pro Request, gehärteten Security-Headern, ohne Cookies, ohne Drittanbieter-Skripte und mit automatisierten Playwright- & axe-Barrierefreiheitstests.",
+        "screens": {
+          "hero": {
+            "label": "Startbereich",
+            "alt": "Hero-Bereich von seredkina.dev mit Illustration und TryHackMe-Statistiken"
+          },
+          "stack": {
+            "label": "Stack & Erfahrung",
+            "alt": "Tech-Stack-Karten und Erfahrungs-Timeline auf seredkina.dev"
+          },
+          "ctf": {
+            "label": "CTF",
+            "alt": "Capture-the-Flag-Wettbewerbe und Zertifikate auf seredkina.dev"
+          }
+        }
       }
     }
   },

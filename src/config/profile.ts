@@ -217,13 +217,69 @@ export const ctfs = [
 
 export type CtfId = (typeof ctfs)[number]["id"];
 
+export type ProjectLinkId = "backend" | "frontend" | "source";
+
+export type ProjectScreen = {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+};
+
 export const projects = [
   {
     id: "shadowbox",
-    tags: ["NestJS", "PostgreSQL", "Docker", "Nginx"],
-    href: "https://github.com/alexandra-seredkina/ShadowBox-Backend",
+    tags: [
+      "NestJS",
+      "Next.js",
+      "PostgreSQL",
+      "Postfix",
+      "libsodium",
+      "X25519",
+      "Argon2id",
+      "Docker",
+    ],
+    links: [
+      { id: "backend", href: "https://github.com/alexandra-seredkina/ShadowBox-Backend" },
+      { id: "frontend", href: "https://github.com/alexandra-seredkina/ShadowBox-Frontend" },
+    ],
+    screens: [
+      { id: "inbox", src: "/projects/shadowbox-inbox.webp", width: 1280, height: 720 },
+      { id: "phishing", src: "/projects/shadowbox-phishing.webp", width: 1280, height: 720 },
+      { id: "aliases", src: "/projects/shadowbox-aliases.webp", width: 1280, height: 720 },
+    ],
   },
-  { id: "site", tags: ["Next.js", "Strict CSP", "i18n", "a11y"], href: null },
+  {
+    id: "gowork",
+    tags: [
+      "NestJS",
+      "Next.js",
+      "Prisma",
+      "PostgreSQL",
+      "TypeScript",
+      "next-intl (RTL)",
+      "Playwright",
+    ],
+    links: [
+      { id: "backend", href: "https://github.com/alexandra-seredkina/GoWork-Backend" },
+      { id: "frontend", href: "https://github.com/alexandra-seredkina/GoWork-Frontend" },
+    ],
+    screens: [
+      { id: "catalog", src: "/projects/gowork-catalog.webp", width: 1280, height: 800 },
+      { id: "pipeline", src: "/projects/gowork-pipeline.webp", width: 1280, height: 800 },
+      { id: "vacancy", src: "/projects/gowork-vacancy.webp", width: 1280, height: 800 },
+    ],
+  },
+  {
+    id: "site",
+    tags: ["Next.js", "Strict CSP", "i18n", "a11y", "Playwright"],
+    links: [],
+    screens: [
+      { id: "hero", src: "/projects/site-hero.webp", width: 1280, height: 800 },
+      { id: "stack", src: "/projects/site-stack.webp", width: 1280, height: 800 },
+      { id: "ctf", src: "/projects/site-ctf.webp", width: 1280, height: 800 },
+    ],
+  },
 ] as const;
 
 export type ProjectId = (typeof projects)[number]["id"];
