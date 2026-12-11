@@ -67,7 +67,7 @@ export async function Hero() {
   const t = await getTranslations("Hero");
 
   return (
-    <section aria-labelledby="hero-title" className="relative pt-10 pb-10 sm:pt-16">
+    <section aria-labelledby="hero-title" className="relative overflow-x-clip pt-10 pb-10 sm:pt-16">
       <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div>
           <p className="inline-flex items-center gap-2.5 rounded-full border border-ok/30 bg-ok/10 px-3.5 py-1.5 text-sm text-ok">
