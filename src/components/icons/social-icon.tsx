@@ -1,4 +1,4 @@
-import { siGithub, siTelegram, siTryhackme } from "simple-icons";
+import { siDevdotto, siGithub, siHabr, siMedium, siTelegram, siTryhackme } from "simple-icons";
 import type { SocialId } from "@/config/site";
 import { BrandIcon, type BrandIconData } from "./brand-icon";
 
@@ -15,6 +15,9 @@ export const socialIcons: Record<SocialId, BrandIconData> = {
   linkedin: siLinkedin,
   tryhackme: siTryhackme,
   telegram: siTelegram,
+  medium: siMedium,
+  devto: siDevdotto,
+  habr: siHabr,
 };
 
 export function SocialIcon({ id, className }: { id: SocialId; className?: string }) {

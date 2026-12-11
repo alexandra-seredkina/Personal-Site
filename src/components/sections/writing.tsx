@@ -8,6 +8,7 @@ import { Reveal } from "../motion/reveal";
 import { PostCard } from "../post-card";
 import { Container } from "../ui/container";
 import { SectionHeader } from "../ui/section-header";
+import { PublishingLinks } from "../ui/social-links";
 
 const PREVIEW_COUNT = 3;
 
@@ -37,12 +38,15 @@ export async function Writing() {
                 ))}
               </ul>
             )}
-            <Link
-              href="/blog"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
-            >
-              {t("allPosts")} →
-            </Link>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+              >
+                {t("allPosts")} →
+              </Link>
+              <PublishingLinks label={t("alsoOn")} />
+            </div>
           </div>
 
           <div>

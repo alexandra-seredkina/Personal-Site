@@ -113,7 +113,13 @@ export function articleJsonLd(input: {
     image: input.image ?? absoluteUrl("/opengraph-image"),
     ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords.join(", ") } : {}),
     ...(input.readingMinutes ? { timeRequired: `PT${input.readingMinutes}M` } : {}),
-    author: { "@id": `${site.url}/#person`, "@type": "Person", name: site.name, url: site.url },
+    author: {
+      "@id": `${site.url}/#person`,
+      "@type": "Person",
+      name: site.name,
+      url: site.url,
+      sameAs,
+    },
     publisher: { "@id": `${site.url}/#person` },
   };
 }

@@ -134,7 +134,8 @@
     "linkedinTitle": "Auf LinkedIn",
     "allPosts": "Alle Blogbeiträge",
     "readOnLinkedin": "Auf LinkedIn lesen",
-    "allLinkedin": "Alle LinkedIn-Beiträge"
+    "allLinkedin": "Alle LinkedIn-Beiträge",
+    "alsoOn": "Auch auf"
   },
   "Contact": {
     "eyebrow": "kontakt",
@@ -155,7 +156,8 @@
     "articlesTitle": "Artikel",
     "linkedinTitle": "Von LinkedIn",
     "linkedinDescription": "Kurze Beiträge aus meinem LinkedIn — Labs, CTFs und Security-News. Im englischen Original.",
-    "viewOnLinkedin": "Auf LinkedIn ansehen"
+    "viewOnLinkedin": "Auf LinkedIn ansehen",
+    "alsoOn": "Auch auf"
   },
   "Footer": {
     "privacy": "Keine Cookies. Keine Tracker. Strikte CSP.",

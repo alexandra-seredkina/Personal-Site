@@ -134,7 +134,8 @@
     "linkedinTitle": "В LinkedIn",
     "allPosts": "Все статьи блога",
     "readOnLinkedin": "Читать в LinkedIn",
-    "allLinkedin": "Все посты из LinkedIn"
+    "allLinkedin": "Все посты из LinkedIn",
+    "alsoOn": "Также на"
   },
   "Contact": {
     "eyebrow": "контакты",
@@ -155,7 +156,8 @@
     "articlesTitle": "Статьи",
     "linkedinTitle": "Из LinkedIn",
     "linkedinDescription": "Короткие посты из моего LinkedIn — лабораторные, CTF и новости безопасности. Публикуются в оригинале на английском.",
-    "viewOnLinkedin": "Открыть в LinkedIn"
+    "viewOnLinkedin": "Открыть в LinkedIn",
+    "alsoOn": "Также на"
   },
   "Footer": {
     "privacy": "Без cookies. Без трекеров. Строгий CSP.",

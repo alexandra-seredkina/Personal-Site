@@ -134,7 +134,8 @@
     "linkedinTitle": "On LinkedIn",
     "allPosts": "All blog posts",
     "readOnLinkedin": "Read on LinkedIn",
-    "allLinkedin": "All LinkedIn posts"
+    "allLinkedin": "All LinkedIn posts",
+    "alsoOn": "Also on"
   },
   "Contact": {
     "eyebrow": "contact",
@@ -155,7 +156,8 @@
     "articlesTitle": "Articles",
     "linkedinTitle": "From LinkedIn",
     "linkedinDescription": "Short posts mirrored from my LinkedIn — labs, CTFs and security news.",
-    "viewOnLinkedin": "View on LinkedIn"
+    "viewOnLinkedin": "View on LinkedIn",
+    "alsoOn": "Also on"
   },
   "Footer": {
     "privacy": "No cookies. No trackers. Strict CSP.",

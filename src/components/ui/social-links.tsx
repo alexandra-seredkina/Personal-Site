@@ -1,4 +1,4 @@
-import { socials } from "@/config/site";
+import { publishingProfiles, socials } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { SocialIcon } from "../icons/social-icon";
 
@@ -52,5 +52,32 @@ export function SocialLinks({ variant = "pill", className }: Props) {
         </li>
       ))}
     </ul>
+  );
+}
+
+export function PublishingLinks({ label, className }: { label: string; className?: string }) {
+  return (
+    <div className={cn("flex flex-wrap items-center gap-2 text-xs text-muted", className)}>
+      <span>{label}:</span>
+      <ul className="flex flex-wrap items-center gap-2">
+        {publishingProfiles.map((profile) => (
+          <li key={profile.id}>
+            <a
+              href={profile.href}
+              target="_blank"
+              rel="me noopener noreferrer"
+              title={`${profile.label}: ${profile.handle}`}
+              className="group inline-flex items-center gap-1.5 rounded-lg border border-line bg-white/5 px-2.5 py-1.5 font-medium text-fg transition hover:-translate-y-0.5 hover:border-accent/60 hover:bg-white/10"
+            >
+              <SocialIcon
+                id={profile.id}
+                className="size-3.5 shrink-0 text-muted transition group-hover:text-fg"
+              />
+              <span>{profile.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

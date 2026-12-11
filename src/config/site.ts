@@ -38,7 +38,29 @@ export const socials = [
   { id: "telegram", label: "Telegram", handle: "@meownesss", href: "https://t.me/meownesss" },
 ] as const;
 
-export type Social = (typeof socials)[number];
-export type SocialId = Social["id"];
+export const publishingProfiles = [
+  {
+    id: "medium",
+    label: "Medium",
+    handle: "@itsec.seredkina",
+    href: "https://medium.com/@itsec.seredkina",
+  },
+  {
+    id: "devto",
+    label: "Dev.to",
+    handle: "@meowness",
+    href: "https://dev.to/meowness",
+  },
+  {
+    id: "habr",
+    label: "Habr",
+    handle: "@meowness_itsec",
+    href: "https://habr.com/ru/users/meowness_itsec/articles/",
+  },
+] as const;
 
-export const sameAs = socials.map((social) => social.href);
+export type Social = (typeof socials)[number];
+export type PublishingProfile = (typeof publishingProfiles)[number];
+export type SocialId = Social["id"] | PublishingProfile["id"];
+
+export const sameAs = [...socials, ...publishingProfiles].map((profile) => profile.href);

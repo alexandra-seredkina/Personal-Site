@@ -7,6 +7,7 @@ import { PostList } from "@/components/post-list";
 import { Character } from "@/components/ui/character";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { PublishingLinks } from "@/components/ui/social-links";
 import { site } from "@/config/site";
 import { linkedinPosts } from "@/content/linkedin";
 import type { Locale } from "@/i18n/routing";
@@ -43,6 +44,7 @@ export default async function BlogPage({ params }: Props) {
             {t("title")}
           </h1>
           <p className="mt-4 max-w-xl text-lg text-muted">{t("description")}</p>
+          <PublishingLinks label={t("alsoOn")} className="mt-5" />
         </div>
         <Character
           pose="reading"
