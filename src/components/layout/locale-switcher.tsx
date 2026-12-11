@@ -24,7 +24,7 @@ export function LocaleSwitcher() {
           aria-current={locale === active ? "true" : undefined}
           className={cn(
             "rounded-md px-2 py-1 uppercase transition",
-            locale === active ? "bg-accent/15 text-accent" : "text-muted hover:text-fg",
+            locale === active ? "bg-accent/10 text-accent" : "text-muted hover:text-fg",
           )}
         >
           {locale}

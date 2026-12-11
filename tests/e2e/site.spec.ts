@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 const pages = [
   "/",
   "/blog",
+  "/blog/artex-ai-breach-wave",
   "/blog/faust-ctf-2026-imc",
   "/blog/strict-csp-nextjs",
   "/blog/devsecops-gitlab-pipeline",

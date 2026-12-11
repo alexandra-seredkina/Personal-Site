@@ -1,0 +1,78 @@
+export const metadata = {
+  title: "ARTEX. Die Welle von KI-Hacks, auf die ihr nicht vorbereitet seid",
+  description:
+    "Ein Blick auf die KI-Angriffswelle Ende 2026, die Funktionsweise des 700-Dollar-Frameworks ARTEX und fünf praktische Schutzmaßnahmen für IT-Teams.",
+  date: "2026-12-11",
+  tags: ["artex", "ai-security", "appsec"],
+  readingMinutes: 7,
+  coverAlt:
+    "Anime-Aleksandra legt neben einer fast abgelaufenen roten Sanduhr einen Isolationsschalter um und trennt KI-Spinnenbots von den Servern",
+};
+
+## Große Cyberangriffe
+
+Die Cybersicherheit verändert sich gerade rasant, eine Welle KI-gestützter Einbrüche rollt weltweit über Unternehmen hinweg. Am 6. Dezember [trennte LG das Netzwerk und legte alle 15 eigenen Batteriewerke](https://www.securityweek.com/lg-energy-solution-resumes-operations-after-cyberattack/) in Korea, den USA, Europa und China still. Ein paar Tage zuvor hatte Munich Re (der Konzern versichert Unternehmen eigentlich selbst gegen Cyberangriffe) weltweit [sämtliche externen Systeme vom Internet getrennt](https://www.scworld.com/news/munich-re-reports-cyberattack-affecting-global-business-units).
+
+In denselben Tagen [stahlen Angreifer bei Nestle 360.000 Dateien und forderten 80 Mio. Dollar Lösegeld](https://www.bitdefender.com/blog/hotforsecurity/nestle-confirms-data-breach-as-hackers-demand-80-million-ransom/), bei den Vereinten Nationen [flossen Daten von 660.000 Menschen ab](https://www.unhcr.org/news/speeches-statements/unhcrs-statement-cybersecurity-incident-involving-integrated-refugee), und über den Backup-Dienst von ConnectWise [wurden mehr als 2.250 Kunden mit Microsoft 365 angegriffen](https://www.microsoft.com/en-us/security/blog/2026/10/21/ai-driven-large-scale-nation-state-campaign-using-artex-enables-supply-chain-compromise/).
+
+## Auf die alte Art funktioniert es nicht mehr
+
+Die Agenten des Startups XBOW [stürmten auf Platz 1 der weltweiten HackerOne-Rangliste](https://xbow.com/blog/xbow-on-hackerone-whats-next) und ließen menschliche Sicherheitsforscher hinter sich. In nur sechs Tagen [fanden und verketteten ihre Agenten selbstständig drei unabhängige 0-Days in Chrome](https://xbow.com/blog/xbow-built-a-chrome-full-chain-exploit-affecting-a-billion-users-in-six-days) (in der V8-Engine, einem Bilddecoder für den Sandbox-Ausbruch und dem Crashpad-Handler), erzielten allein durch das Öffnen einer Webseite vollständige RCE unter Windows und holten sich die maximale Google-Prämie von 250.000 Dollar.
+
+Genau diese Mechanik sieht man inzwischen auf Angreiferseite. Google Threat Intelligence [entdeckte erstmals serverseitige Exploit-Agenten in aktiven Kampagnen](https://cloud.google.com/blog/topics/threat-intelligence/gtig-ai-threat-tracker-agentic-threat-activity-crosses-a-significant-threshold). Sobald ein Hersteller einen Patch veröffentlicht, lädt der Agent das Update herunter, vergleicht den Code vor und nach dem Fix, findet die geschlossene Lücke in wenigen Minuten, schreibt selbst den passenden Exploit und scannt das Netz ganz ohne menschliches Zutun. Als im November und Dezember die kritischen Lücken [Java4Shell](https://calif.io/java4shell/) (CVE-2026-114938 im Base64-Decoder der JVM, betroffen waren unter anderem Keycloak, Jira, Confluence und Jenkins) und [NemesIIS](https://www.rapid7.com/blog/post/2026/12/09/nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/) (CVE-2026-142748 im Microsoft IIS) bekannt wurden, lief das weltweite Ausrollen von Web-Shells bereits nach wenigen Stunden an.
+
+Im November [durchbrach die Zahl veröffentlichter CVEs erstmals die Marke von 100.000 in einem Jahr](https://blackkite.com/blog/2026-cve-report-vulnerabilities-hit-100000/) (im gesamten Jahr 2025 waren es rund 48.000). Bis Dezember kletterte das Tempo auf über 17.000 CVEs pro Monat, also rund 560 Schwachstellen am Tag. Die NVD lief mit tausenden unbearbeiteten Einträgen voll, und allein Microsofts Patch Tuesday im Dezember [brachte über 1.300 Fixes auf einen Schlag](https://www.securityweek.com/microsoft-december-2026-patch-tuesday-fixes-1541-flaws-four-zero-days/).
+
+Laut CrowdStrike-Statistik [vervielfachte sich die Zahl KI-gestützter Angriffe zwischen Juli und November um das 91-Fache](https://www.axios.com/2026/12/10/ai-hacking-wave-thousands-cyberattacks). Der November [stellte zudem einen historischen Ransomware-Rekord auf](https://blog.checkpoint.com/research/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/) (1.123 öffentliche Angriffe in einem Monat, +54 % gegenüber dem Vorjahr laut Check Point), während sich mit n0n eine neue Gruppe an die Spitze setzte, die ihre Angriffspipeline konsequent auf KI-Tooling aufgebaut hat.
+
+## Artex
+
+Zum Symbol dieses Umbruchs Ende 2026 wurde das Open-Source-Projekt ARTEX, zu dem FBI und [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-of-agentic-offensive-frameworks) im November und am 5. Dezember eigene Notfallwarnungen veröffentlichten ([FLASH-20261113-001](https://www.ic3.gov/CSA/2026/261113.pdf) und [IC3 PSA261205](https://www.ic3.gov/PSA/2026/PSA261205)).
+
+Das Tool läuft im Container auf einem gewöhnlichen VPS, wird per API an ein beliebiges KI-Modell angebunden und nimmt seinen Auftrag in normalem Klartext entgegen. Ein Planer-Agent zerlegt das Ziel in Etappen, parallele Worker starten nmap, Headless-Browser und über MCP angebundene Scanner, während alle gefundenen Hosts und Verbindungen als Graph in PostgreSQL landen. Laut dem [November-Bericht von Check Point Research](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) binden Angreifer am häufigsten das offene Modell DeepSeek ohne strenge Sicherheitsfilter an, wobei zwei Wochen Dauerbetrieb eines solchen Schwarms lediglich 700 bis 1.500 Dollar für Tokens kosten.
+
+Der Autor hatte das Projekt im Sommer für Pentester auf GitHub gestellt, bekam am 8. Oktober angesichts massiver Einbrüche bei Behörden und Unternehmen kalte Füße und löschte das Repository. Eine englische Übersetzung wurde sofort 6.900-mal geforkt, und im Netz [fanden Forscher bereits 8.427 offene ARTEX-Panels](https://www.aviatrix.com/blog/artex-ai-hacking-framework-7596-consoles-after-takedown/), von denen 7.596 erst nach dem Löschen des Originals hochgezogen wurden. Jede Woche tauchen rund tausend neue Server auf.
+
+Das Werkzeug erdrückt Ziele über schiere Geschwindigkeit: Ein Mensch tippt 30 bis 40 Befehle pro Stunde, ARTEX feuert über 1.500 ab. In [einem vom FBI dokumentierten Fall](https://www.ic3.gov/CSA/2026/261113.pdf) schoss es 151.000 Login-Versuche auf 327 Konten mit Spitzen von 2.900 Anfragen pro Minute ab und fälschte nach der ersten Domain-Aufklärung selbstständig den User-Agent auf den Namen des Opferunternehmens samt Zusätzen wie authorized und security-scan.
+
+## Was sich wirklich geändert hat und was jetzt umgesetzt werden muss
+
+Betrachtet man ARTEX-Angriffe nüchtern und ohne Panik, sticht ein Punkt sofort ins Auge. Agenten erfinden selten Zauberei und verbrennen kaum teure 0-Days, solange es einen einfacheren Weg gibt. Sie greifen sich banale alte Schwächen (einen vergessenen externen Dienst, eine ungepatchte CVE von gestern, ein gestohlenes Passwort ohne sauberen zweiten Faktor, überzogene Rechte eines Service-Accounts) und verketten sie 40-mal schneller als ein Mensch.
+
+Genau deshalb braucht es keine Fantasien darüber, jedes normale IT-Unternehmen in einen unterirdischen Militärbunker zu verwandeln, in dem allen Mitarbeitenden das Internet abgeklemmt und jeder Server beim kleinsten Husten hart abgeschaltet wird (so ein blinder Auto-Ban legt die eigene Produktion beim ersten Fehlalarm schneller lahm als jeder Angreifer).
+
+Ändern muss sich etwas anderes: Der Fokus rückt auf das Verkleinern der Angriffsfläche und automatisches Eindämmen in den ersten Minuten, damit ein Schwarm gar nicht erst eine schnelle Kette aufbauen kann. Diese fünf Punkte sollten IT-Unternehmen jetzt konkret angehen:
+
+### 1. Identity mit Phishing-resistentem MFA absichern und Überflüssiges aus dem Netz nehmen
+
+In einem großen Teil der Herbst- und Wintervorfälle (darunter [ConnectWise](https://www.microsoft.com/en-us/security/blog/2026/10/21/ai-driven-large-scale-nation-state-campaign-using-artex-enables-supply-chain-compromise/) und der [von TrustedSec analysierte 14-Minuten-Angriff](https://www.morphisec.com/blog/a-14-minute-ai-attack-shows-fast-response-doesnt-help-when-the-attack-is-faster)) haben Agenten überhaupt keinen Code per Exploit geknackt, sondern kamen mit gestohlenen Zugangsdaten herein und hämmerten auf Login-Portale ein.
+
+Nehmt Admin-Oberflächen, Staging-Umgebungen, interne Dashboards und alte VPN-Gateways von öffentlichen IPs herunter hinter SSO und ZTNA (etwa Cloudflare Access, Tailscale oder ein Unternehmens-Pendant). Offen im Netz stehen darf nur die Kundenproduktion.
+
+Schaltet Legacy-Authentifizierung ab, stellt Admins, Entwickler und kritische Zugänge von SMS und Push-Freigaben auf Hardware-Keys oder Passkeys (FIDO2 / WebAuthn) um und ersetzt langlebige statische Cloud-Tokens durch kurzlebige Sessions. Gegen FIDO2 laufen 2.900 Brute-Force-Anfragen pro Minute ins Leere.
+
+### 2. Schnelles Patchen an der Netzwerkkante (Edge)
+
+Kein vernünftiges Team setzt seine gesamte Produktion blind per Cronjob auf Auto-Update; damit schießt man sich schnell selbst ab oder zieht sich ein vergiftetes Paket aus einer Supply-Chain-Attacke herein. Die äußere Infrastrukturkante (Load Balancer, Reverse-Proxys, Mail- und VPN-Gateways, Basis-Container-Images) muss jedoch extrem zügig und halbautomatisch aktualisiert werden.
+
+Wenn das nächste Java4Shell oder NemesIIS erscheint, müsst ihr einen Fix noch am selben Tag innerhalb weniger Stunden sicher ausrollen können, statt zwei Wochen lang ein Wartungsfenster abzustimmen, während achttausend ARTEX-Konsolen eure Netze scannen. Haltet außerdem ein automatisches Monitoring eurer externen Angriffsfläche (EASM) aktiv, damit ihr vergessene Subdomains vor den Bots findet.
+
+### 3. Gezielte Auto-Reaktion auf Session-Ebene und günstige Fallen gegen Agenten
+
+Die laute Geschwindigkeit von KI-Agenten bringt eine wunderbare Schwäche mit sich. In Microsofts November-Tests gegen ARTEX zeigte sich, dass Agenten blind jeden gefundenen Knoten abklopfen und sich direkt an Serverantworten anpassen. Ein paar intern ausgelegte [Canary-Tokens](https://tracebit.com/blog/artex-keeps-changing-it-still-hits-canaries) (gefälschte Schlüssel in Konfigurationsdateien oder Köder-Endpunkte, die kein echter Mitarbeitender je anfasst) liefern sofort ein Einbruchssignal ohne einen einzigen Fehlalarm.
+
+### 4. Den Schadensradius im Inneren begrenzen
+
+Konzerne müssen nur dort panisch 15 Fabriken gleichzeitig abschalten, wo von einem einzigen kompromittierten Segment aus das gesamte restliche Unternehmen erreichbar ist.
+
+Trennt Berechtigungen und Netze konsequent nach dem Least-Privilege-Prinzip: Der Service-Account eines Web-Backends braucht keine Cloud-weiten Admin-Rechte, und weder aus dem Büronetz noch aus einem einzelnen Cluster-Pod darf eine direkte Route zu sämtlichen Datenbanken und Produktionsnetzen existieren.
+
+Sperrt beliebigen ausgehenden Internetzugriff auf Servern (erlaubt per Allowlist nur benötigte externe APIs und eigene Paket-Spiegelserver).
+
+### 5. Unveränderliche Backups in einem getrennten Rechtekreis
+
+Falls ein Angriff in dieser ersten halben Stunde doch durchkommt, bleibt als letzte Versicherung gegen eine 80-Millionen-Dollar-Forderung ein Backup, das sich aus dem Hauptnetz heraus technisch weder löschen noch verschlüsseln lässt. Legt Sicherungen mit aktiviertem Object Lock (WORM) oder in einem komplett getrennten Cloud-Account mit eigenständigem IAM ab, in dem selbst die Zugangsdaten des Super-Admins eurer Hauptdomain wertlos sind.
+
+## Fazit
+
+KI-Agenten haben Einbrüche billig, massentauglich und viel zu schnell für manuelle Reaktionen gemacht. Für 700 Dollar startet heute jeder eine Pipeline, die in Minuten genau jene kleinen Lücken und vergessenen Zugänge findet und verkettet, die früher jahrelang liegen blieben. Gewinnen werden 2027 die Teams mit minimalem externem Perimeter, Hardware-MFA, Fix-Rollouts am selben Tag und einer Automatik, die kompromittierte Sessions kappt, bevor der Schwarm Datenbanken und Backups erreicht. Und einrichten sollte man das jetzt, bevor achttausend fremde Konsolen vorbeikommen, um eure Reaktionszeit zu testen.

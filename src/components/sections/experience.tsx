@@ -84,7 +84,6 @@ export async function Experience() {
                     href={cert.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${cert.name} — ${t("view")}`}
                     className="group flex h-full gap-3 rounded-xl border border-line bg-white/[0.03] p-4 transition hover:-translate-y-0.5 hover:border-accent/50"
                   >
                     <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white/5">
@@ -92,7 +91,10 @@ export async function Experience() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-start justify-between gap-2 font-semibold group-hover:text-accent">
-                        {cert.name}
+                        <span>
+                          {cert.name}
+                          <span className="sr-only"> — {t("view")}</span>
+                        </span>
                         <ArrowUpRightIcon className="mt-0.5 size-4 shrink-0 text-muted transition group-hover:text-accent" />
                       </span>
                       <span className="mt-1 block text-sm text-muted">

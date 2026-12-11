@@ -1,0 +1,78 @@
+export const metadata = {
+  title: "ARTEX. The AI breach wave you're not ready for",
+  description:
+    "Inside the late-2026 wave of autonomous AI cyberattacks, how a $700 ARTEX swarm works, and five practical defenses engineering teams need now.",
+  date: "2026-12-11",
+  tags: ["artex", "ai-security", "appsec"],
+  readingMinutes: 7,
+  coverAlt:
+    "Anime-style Aleksandra pulls an isolation breaker beside a draining red hourglass, cutting off a swarm of AI spider-bots from clean servers",
+};
+
+## Major cyberattacks
+
+Cybersecurity is shifting fast right now, with a wave of AI-driven breaches hitting organizations worldwide. On December 6, LG [cut its network and halted all 15 of its battery factories](https://www.securityweek.com/lg-energy-solution-resumes-operations-after-cyberattack/) across Korea, the US, Europe, and China. A couple of days earlier, Munich Re (which itself insures businesses against cyberattacks) [took all of its external systems offline](https://www.scworld.com/news/munich-re-reports-cyberattack-affecting-global-business-units) worldwide.
+
+Over those same days, attackers [stole 360,000 files from Nestle and demanded an $80M ransom](https://www.bitdefender.com/blog/hotforsecurity/nestle-confirms-data-breach-as-hackers-demand-80-million-ransom/), the UN [leaked data on 660,000 people](https://www.unhcr.org/news/speeches-statements/unhcrs-statement-cybersecurity-incident-involving-integrated-refugee), and a compromise through ConnectWise's backup service [hit more than 2,250 Microsoft 365 customer tenants](https://www.microsoft.com/en-us/security/blog/2026/10/21/ai-driven-large-scale-nation-state-campaign-using-artex-enables-supply-chain-compromise/).
+
+## The old way won't hold up anymore
+
+Autonomous agents built by startup XBOW [climbed to the #1 spot on HackerOne's leaderboard](https://xbow.com/blog/xbow-on-hackerone-whats-next), outranking human security researchers. In just six days, their agents [autonomously found and chained three independent Chrome 0-days](https://xbow.com/blog/xbow-built-a-chrome-full-chain-exploit-affecting-a-billion-users-in-six-days) (in the V8 engine, an image decoder for sandbox escape, and the Crashpad handler), achieving full Windows RCE simply from opening a web page and claiming Google's top $250,000 bounty.
+
+Now attackers are running that exact same playbook. Google Threat Intelligence [caught server-side Exploit Agents in live campaigns for the first time](https://cloud.google.com/blog/topics/threat-intelligence/gtig-ai-threat-tracker-agentic-threat-activity-crosses-a-significant-threshold). Once a vendor drops a patch, an agent downloads the update, diffs the code before and after the fix, pinpoints the patched vulnerability in minutes, writes a working exploit on its own, and starts scanning the internet without a human touching the keyboard. When critical bugs like [Java4Shell](https://calif.io/java4shell/) (CVE-2026-114938 in the JVM Base64 decoder, exposing Keycloak, Jira, Confluence, and Jenkins) and [NemesIIS](https://www.rapid7.com/blog/post/2026/12/09/nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/) (CVE-2026-142748 in Microsoft IIS) dropped in November and December, automated web-shell deployment went global within hours.
+
+In November, published CVEs [crossed 100,000 in a single year for the first time](https://blackkite.com/blog/2026-cve-report-vulnerabilities-hit-100000/) (compared to around 48,000 across all of 2025). By December, the rate passed 17,000+ CVEs a month, or roughly 560 new vulnerabilities every day. The NVD bogged down in a massive backlog of unanalyzed records, and Microsoft's December Patch Tuesday alone [shipped over 1,300 fixes at once](https://www.securityweek.com/microsoft-december-2026-patch-tuesday-fixes-1541-flaws-four-zero-days/).
+
+According to CrowdStrike telemetry, between July and November [AI-driven attacks surged 91-fold](https://www.axios.com/2026/12/10/ai-hacking-wave-thousands-cyberattacks). November also [set an all-time ransomware record](https://blog.checkpoint.com/research/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/) (1,123 public attacks in a single month, up 54% year-over-year according to Check Point), with a new group called n0n taking the top spot after building its extortion pipeline around AI tooling.
+
+## Artex
+
+The defining symbol of this late-2026 shift is an open-source project called ARTEX, which prompted separate emergency advisories from the FBI and [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-of-agentic-offensive-frameworks) in November and on December 5 ([FLASH-20261113-001](https://www.ic3.gov/CSA/2026/261113.pdf) and [IC3 PSA261205](https://www.ic3.gov/PSA/2026/PSA261205)).
+
+You spin it up in a container on an ordinary VPS, hook it up to any AI model over an API, and type the objective in plain text. A planner agent breaks the target down into stages while parallel workers run nmap, headless browsers, and scanners wired in over MCP, storing every discovered host and relationship as a graph in PostgreSQL. According to [Check Point Research's November report](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/), attackers most commonly plug in the open DeepSeek model without strict safety filters, and two weeks of non-stop swarm activity costs just $700 to $1,500 in tokens.
+
+The author originally released the project on GitHub over the summer for pentesters, then panicked and deleted the repo on October 8 once threat actors started hammering government agencies and enterprises with it. An English fork was immediately cloned 6,900 times, and researchers have already [found 8,427 exposed ARTEX panels online](https://www.aviatrix.com/blog/artex-ai-hacking-framework-7596-consoles-after-takedown/), 7,596 of which went up after the original repository was taken down. Around a thousand new servers still pop up every week.
+
+It wins on raw speed: a human types 30 to 40 commands an hour, while ARTEX fires over 1,500. In [one FBI case](https://www.ic3.gov/CSA/2026/261113.pdf), it hammered out 151,000 login attempts across 327 accounts peaking at 2,900 per minute, and after initial domain recon it automatically spoofed its User-Agent with the victim company's name alongside strings like authorized and security-scan.
+
+## What actually changed and what to deploy right now
+
+Look at ARTEX attacks soberly, without panic, and the pattern is obvious. Agents rarely invent alien magic or burn pricey 0-days where an easier path exists. They grab the same mundane old weaknesses (a forgotten internet-facing service, yesterday's unpatched CVE, a stolen password without decent MFA, an over-privileged service account) and chain them together 40 times faster than a human.
+
+That is why you don't need fantasies about turning a normal tech company into an underground military bunker where every employee loses internet access and servers lock themselves down on a single hiccup (a trigger-happy auto-ban like that will take your own production down on the first false positive faster than any hacker).
+
+What actually needs to change is simpler: shift focus toward shrinking your entry surface and automating containment in the first few minutes so an agent swarm physically can't connect a fast chain. Here is what IT teams should rethink and ship right now:
+
+### 1. Lock down Identity with Phishing-Resistant MFA and pull internal tools off public IPs
+
+In a huge share of autumn and winter incidents (including [ConnectWise](https://www.microsoft.com/en-us/security/blog/2026/10/21/ai-driven-large-scale-nation-state-campaign-using-artex-enables-supply-chain-compromise/) and the [14-minute breach analyzed by TrustedSec](https://www.morphisec.com/blog/a-14-minute-ai-attack-shows-fast-response-doesnt-help-when-the-attack-is-faster)), agents didn't exploit application code at all. They walked in with stolen credentials and hammered login portals.
+
+Move admin panels, staging environments, internal dashboards, and legacy VPN gateways off public IPs behind SSO and ZTNA (Cloudflare Access, Tailscale, or an enterprise equivalent). Only customer-facing production belongs on the open internet.
+
+Disable legacy authentication, migrate admins, developers, and critical roles off SMS and push prompts onto hardware keys or Passkeys (FIDO2 / WebAuthn), and replace long-lived static cloud tokens with short-lived sessions. Against FIDO2, 2,900 brute-force attempts a minute hit a wall.
+
+### 2. Fast patching at the network edge
+
+No sane team puts an entire production monolith on blind cron auto-updates; that is a straight path to breaking prod or pulling a poisoned package from a supply-chain attack. Your outer edge, though (load balancers, reverse proxies, mail and VPN gateways, base container images), needs fast, semi-automated patching.
+
+When the next Java4Shell or NemesIIS drops, you need to be able to roll out a fix safely within a couple of hours that same day rather than spending two weeks approving a maintenance window while eight thousand ARTEX consoles scan your range. Pair that with continuous external attack surface monitoring (EASM) so you catch forgotten subdomains before the bots do.
+
+### 3. Targeted session-level containment and cheap traps for agents
+
+Noisy agent speed comes with a great weakness. In Microsoft's November testing against ARTEX, agents blindly probed every node they uncovered and adapted directly to server responses. Dropping a couple of internal [canary tokens](https://tracebit.com/blog/artex-keeps-changing-it-still-hits-canaries) (decoy keys in configs or fake internal endpoints that no real employee ever touches) gives you an instant intrusion signal with zero false positives.
+
+### 4. Limit the blast radius inside
+
+Corporations end up panic-shutting 15 factories at once only when one breached segment can see the rest of the company.
+
+Split permissions and networks around least privilege: a web backend's service account has no business holding cloud-wide admin rights, and neither an office network nor a single cluster pod should have a direct route to every database and industrial network.
+
+Lock down arbitrary outbound internet access on servers (whitelist only required external APIs and your own package mirrors).
+
+### 5. Immutable backups in a separate permission boundary
+
+If an attack still slips through in that first half hour, your last insurance policy against an $80M ransom note is a backup that physically cannot be deleted or encrypted from your primary network. Store backups with Object Lock (WORM) enabled or inside a completely separate cloud account with independent IAM where even your primary domain's super-admin credentials don't work.
+
+## Conclusion
+
+AI agents made hacking cheap, widespread, and far too fast for manual response. For $700, anyone can now spin up a pipeline that finds and chains together in minutes the exact minor bugs and forgotten credentials teams used to put off for years. The winners in 2027 will be the teams with a minimal external perimeter, hardware MFA, same-day fix rollouts, and automation that cuts off a compromised session before a swarm reaches databases and backups. And the right time to wire that up is now, before eight thousand unfamiliar consoles show up to test your reaction speed.
