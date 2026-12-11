@@ -10,8 +10,8 @@ import { Stack } from "@/components/sections/stack";
 import { Stats } from "@/components/sections/stats";
 import { Writing } from "@/components/sections/writing";
 import type { Locale } from "@/i18n/routing";
-import { personJsonLd } from "@/lib/json-ld";
-import { pageMetadata } from "@/lib/seo";
+import { personJsonLd, websiteJsonLd } from "@/lib/json-ld";
+import { absoluteUrl, localizedPath, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -24,12 +24,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const hero = await getTranslations("Hero");
-  const meta = await getTranslations("Meta");
+  const [hero, meta, nav] = await Promise.all([
+    getTranslations("Hero"),
+    getTranslations("Meta"),
+    getTranslations("Nav"),
+  ]);
+  const homeUrl = absoluteUrl(localizedPath(locale, "/"));
+  const navigation = [
+    { name: nav("blog"), url: absoluteUrl(localizedPath(locale, "/blog")) },
+    { name: nav("experience"), url: `${homeUrl}#experience` },
+    { name: nav("projects"), url: `${homeUrl}#projects` },
+    { name: nav("ctf"), url: `${homeUrl}#ctf` },
+    { name: nav("stack"), url: `${homeUrl}#stack` },
+    { name: nav("contact"), url: `${homeUrl}#contact` },
+  ];
 
   return (
     <>
       <JsonLd data={personJsonLd(hero("role"), meta("description"))} />
+      <JsonLd
+        data={websiteJsonLd({
+          locale,
+          url: homeUrl,
+          description: meta("description"),
+          navigation,
+        })}
+      />
       <Hero />
       <Stats />
       <Stack />

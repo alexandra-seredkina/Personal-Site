@@ -20,7 +20,12 @@ describe("parsePostMeta", () => {
   };
 
   it("applies defaults", () => {
-    expect(parsePostMeta(valid, "x.mdx")).toEqual({ ...valid, tags: [], draft: false });
+    expect(parsePostMeta(valid, "x.mdx")).toEqual({
+      ...valid,
+      tags: [],
+      keywords: [],
+      draft: false,
+    });
   });
 
   it("rejects invalid metadata with the file name", () => {

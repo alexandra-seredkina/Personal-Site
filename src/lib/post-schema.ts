@@ -5,6 +5,7 @@ export const postMetaSchema = z.object({
   description: z.string().max(200).default(""),
   date: z.iso.date(),
   tags: z.array(z.string()).default([]),
+  keywords: z.array(z.string()).default([]),
   readingMinutes: z.number().int().positive(),
   /** Alt text for the cover at `public/posts/<slug>.jpg`; required when that file exists. */
   coverAlt: z.string().min(1).optional(),

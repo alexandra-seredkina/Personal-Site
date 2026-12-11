@@ -27,6 +27,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     authors: [{ name: site.name, url: site.url }],
     creator: site.name,
     alternates: { types: { "application/rss+xml": "/feed.xml" } },
+    robots: site.noindex
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          },
+        },
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+      : {}),
     formatDetection: { email: false, telephone: false, address: false },
   };
 }

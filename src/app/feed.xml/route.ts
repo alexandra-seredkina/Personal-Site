@@ -21,12 +21,15 @@ export async function GET() {
   const items = posts
     .map(({ slug, meta }) => {
       const url = absoluteUrl(localizedPath(locale, `/blog/${slug}`));
+      const categories = meta.tags
+        .map((tag) => `\n  <category>${escapeXml(tag)}</category>`)
+        .join("");
       return `<item>
   <title>${escapeXml(meta.title)}</title>
   <link>${url}</link>
   <guid isPermaLink="true">${url}</guid>
   <description>${escapeXml(meta.description)}</description>
-  <pubDate>${new Date(`${meta.date}T00:00:00Z`).toUTCString()}</pubDate>
+  <pubDate>${new Date(`${meta.date}T00:00:00Z`).toUTCString()}</pubDate>${categories}
 </item>`;
     })
     .join("\n");

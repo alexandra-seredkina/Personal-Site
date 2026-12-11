@@ -6,10 +6,11 @@ import { ArrowLeftIcon } from "@/components/icons/ui-icons";
 import { JsonLd } from "@/components/json-ld";
 import { Container } from "@/components/ui/container";
 import { Tag } from "@/components/ui/tag";
+import { site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDate } from "@/lib/format";
-import { articleJsonLd } from "@/lib/json-ld";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { COVER_SIZE, getPost } from "@/lib/posts";
 import { absoluteUrl, localizedPath, pageMetadata } from "@/lib/seo";
 
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = await getPost(slug, locale);
   if (!post || post.meta.draft) return {};
+  const keywords = post.meta.keywords.length > 0 ? post.meta.keywords : post.meta.tags;
   return pageMetadata({
     locale,
     path: `/blog/${slug}`,
@@ -26,6 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: post.meta.description,
     type: "article",
     publishedTime: post.meta.date,
+    tags: post.meta.tags,
+    keywords,
     locales: post.locales,
     // Untranslated fallbacks point search engines at the original instead of duplicating it.
     canonicalLocale: post.contentLocale,
@@ -42,6 +46,7 @@ export default async function PostPage({ params }: Props) {
   const t = await getTranslations("Blog");
   const { meta, cover, Content } = post;
   const url = absoluteUrl(localizedPath(post.contentLocale, `/blog/${slug}`));
+  const keywords = meta.keywords.length > 0 ? meta.keywords : meta.tags;
 
   return (
     <Container className="max-w-3xl py-16 sm:py-24">
@@ -52,8 +57,17 @@ export default async function PostPage({ params }: Props) {
           url,
           datePublished: meta.date,
           locale: post.contentLocale,
+          keywords,
+          readingMinutes: meta.readingMinutes,
           ...(cover ? { image: absoluteUrl(cover.src) } : {}),
         })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: site.name, url: absoluteUrl(localizedPath(locale, "/")) },
+          { name: t("title"), url: absoluteUrl(localizedPath(locale, "/blog")) },
+          { name: meta.title, url },
+        ])}
       />
       <Link
         href="/blog"

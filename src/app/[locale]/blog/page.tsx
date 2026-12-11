@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { JsonLd } from "@/components/json-ld";
 import { LinkedinPostCard } from "@/components/linkedin-post-card";
 import { Reveal } from "@/components/motion/reveal";
 import { PostList } from "@/components/post-list";
 import { Character } from "@/components/ui/character";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { site } from "@/config/site";
 import { linkedinPosts } from "@/content/linkedin";
 import type { Locale } from "@/i18n/routing";
+import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { getPosts } from "@/lib/posts";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, localizedPath, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -27,6 +30,12 @@ export default async function BlogPage({ params }: Props) {
 
   return (
     <Container className="max-w-4xl py-12 sm:py-16">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: site.name, url: absoluteUrl(localizedPath(locale, "/")) },
+          { name: t("title"), url: absoluteUrl(localizedPath(locale, "/blog")) },
+        ])}
+      />
       <Reveal className="flex items-end justify-between gap-6">
         <div>
           <Eyebrow>blog</Eyebrow>

@@ -31,15 +31,60 @@ export function personJsonLd(jobTitle: string, description: string): JsonLd {
       addressCountry: site.location.countryCode,
     },
     knowsAbout: [
+      "Application security",
       "Penetration testing",
       "Web application security",
       "API security",
+      "DevSecOps",
+      "Threat modeling",
       "OSINT",
       "React",
       "Next.js",
     ],
     knowsLanguage: ["ru", "en", "de"],
     sameAs,
+  };
+}
+
+export function websiteJsonLd(input: {
+  locale: string;
+  url: string;
+  description: string;
+  navigation: readonly { name: string; url: string }[];
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        url: input.url,
+        name: site.name,
+        alternateName: ["seredkina.dev", ...site.alternateNames],
+        description: input.description,
+        inLanguage: input.locale,
+        publisher: { "@id": `${site.url}/#person` },
+      },
+      ...input.navigation.map((item, index) => ({
+        "@type": "SiteNavigationElement",
+        position: index + 1,
+        name: item.name,
+        url: item.url,
+      })),
+    ],
+  };
+}
+
+export function breadcrumbJsonLd(items: readonly { name: string; url: string }[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
   };
 }
 
@@ -52,6 +97,8 @@ export function articleJsonLd(input: {
   locale: string;
   /** Absolute image URL; the shared site image by default. */
   image?: string;
+  keywords?: readonly string[];
+  readingMinutes?: number;
 }): JsonLd {
   return {
     "@context": "https://schema.org",
@@ -64,6 +111,8 @@ export function articleJsonLd(input: {
     dateModified: input.dateModified ?? input.datePublished,
     inLanguage: input.locale,
     image: input.image ?? absoluteUrl("/opengraph-image"),
+    ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords.join(", ") } : {}),
+    ...(input.readingMinutes ? { timeRequired: `PT${input.readingMinutes}M` } : {}),
     author: { "@id": `${site.url}/#person`, "@type": "Person", name: site.name, url: site.url },
     publisher: { "@id": `${site.url}/#person` },
   };

@@ -41,6 +41,8 @@ type PageMetadataInput = {
   description: string;
   type?: "website" | "article" | "profile";
   publishedTime?: string;
+  tags?: readonly string[];
+  keywords?: readonly string[];
   /** Locales the page exists in; defaults to all. */
   locales?: readonly Locale[];
   /** Locale whose URL is canonical — differs from `locale` for untranslated fallbacks. */
@@ -56,6 +58,8 @@ export function pageMetadata({
   description,
   type = "website",
   publishedTime,
+  tags,
+  keywords,
   locales = routing.locales,
   canonicalLocale = locale,
   image = ogImage,
@@ -64,6 +68,7 @@ export function pageMetadata({
   return {
     ...(title ? { title } : {}),
     description,
+    ...(keywords && keywords.length > 0 ? { keywords: [...keywords] } : {}),
     alternates: { canonical: url, languages: languageAlternates(path, locales) },
     openGraph: {
       type,
@@ -75,7 +80,18 @@ export function pageMetadata({
       images: [image],
       ...(title ? { title } : {}),
       ...(publishedTime ? { publishedTime } : {}),
+      ...(type === "article"
+        ? {
+            authors: [site.name],
+            ...(tags && tags.length > 0 ? { tags: [...tags] } : {}),
+          }
+        : {}),
     },
-    twitter: { card: "summary_large_image", images: [image.url] },
+    twitter: {
+      card: "summary_large_image",
+      ...(title ? { title } : {}),
+      description,
+      images: [image.url],
+    },
   };
 }

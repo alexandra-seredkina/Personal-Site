@@ -30,4 +30,23 @@ describe("pageMetadata", () => {
     const meta = pageMetadata({ locale: "de", path: "/blog", description: "d" });
     expect(meta.alternates?.canonical).toBe(`${site.url}/de/blog`);
   });
+
+  it("includes keywords and article tags for blog posts", () => {
+    const meta = pageMetadata({
+      locale: "ru",
+      path: "/blog/artex-ai-breach-wave",
+      title: "ARTEX",
+      description: "Desc",
+      type: "article",
+      publishedTime: "2026-12-11",
+      tags: ["artex", "appsec"],
+      keywords: ["ARTEX", "ИИ-взломы"],
+    });
+    expect(meta.keywords).toEqual(["ARTEX", "ИИ-взломы"]);
+    expect(meta.openGraph).toMatchObject({
+      type: "article",
+      authors: [site.name],
+      tags: ["artex", "appsec"],
+    });
+  });
 });
