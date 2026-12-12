@@ -32,8 +32,7 @@ export const metadata = {
     "Aleksandra Seredkina",
   ],
   readingMinutes: 6,
-  coverAlt:
-    "Anime-Aleksandra über einer holografischen Weltkarte mit dem ARTEX-Logo, von dem rote Strahlen und Spinnenbots zu globalen Netzwerkknoten ausgehen",
+  coverAlt: "ARTEX-Framework für autonomes Pentesting",
 };
 
 Gerade wird die Welt von spektakulären Hacks überrollt, [im November und Dezember veröffentlichte das FBI eine dringende Warnung](https://www.ic3.gov/CSA/2026/261113.pdf) zum massenhaften Einsatz von ARTEX, und große Sicherheitsunternehmen (Microsoft, Cloudflare, Cisco Talos, Trellix) legten eine ganze Reihe von Berichten über Kampagnen mit ARTEX vor.
@@ -71,28 +70,28 @@ Das Backend von ARTEX ist in Go geschrieben, das Web-Frontend in Next.js und die
     src="/posts/how-artex-works/ui-tasks.webp"
     width={1600}
     height={1000}
-    alt="ARTEX-Weboberfläche: Übersicht laufender Pentest-Aufgaben mit Status, Zielfortschritt und gefundenen Schwachstellen"
+    alt="ARTEX-Oberfläche: aktuelle Aufgaben"
   />
   <PostImage
     inGrid
     src="/posts/how-artex-works/ui-session.webp"
     width={1600}
     height={1000}
-    alt="ARTEX-Weboberfläche: Interaktive Sitzung des Hauptagenten samt Planer und parallelen Worker-Agenten"
+    alt="ARTEX-Oberfläche: Agenten-Sitzung und Worker"
   />
   <PostImage
     inGrid
     src="/posts/how-artex-works/ui-traffic.webp"
     width={1600}
     height={1000}
-    alt="ARTEX-Weboberfläche: Globaler Recording-Proxy mit sämtlichen HTTP-Anfragen und Antworten auf das Ziel"
+    alt="ARTEX-Oberfläche: HTTP-Traffic-Proxy"
   />
   <PostImage
     inGrid
     src="/posts/how-artex-works/ui-approvals.webp"
     width={1600}
     height={1000}
-    alt="ARTEX-Weboberfläche: Freigabeprotokoll für erlaubte, blockierte und ausstehende Tool-Ausführungen"
+    alt="ARTEX-Oberfläche: Freigabeprotokoll"
   />
 </ImageGrid>
 
@@ -122,7 +121,7 @@ Die Worker-Agenten arbeiten nach dem [ReAct](https://react-lm.github.io/)-Prinzi
   src="/posts/how-artex-works/react-architecture.webp"
   width={1920}
   height={1080}
-  alt="ARTEX-Architekturdiagramm (auf Russisch mit englischen Fachbegriffen): 1. Zielvorgabe & Rollen (Operator, Planner, Workers), 2. Zwei-Graphen-Speicher in PostgreSQL (Attack Surface Graph & Task Graph), 3. ReAct-Zyklus aus Thought, Action und Observation in Docker, 4. Zielerreichung & Schwachstellenbericht"
+  alt="ARTEX-Architektur und ReAct-Zyklus"
 />
 
 Der Planer schaltet sich nicht nur ganz am Anfang ein. Worker-Agenten haben eine begrenzte Anzahl an Zyklen, meistens 5-15, bis sie ihren Sprint abschließen. Dann prüft der Planer anhand der Graphen das Gesamtbild, entscheidet, welcher Angriffsvektor weiterverfolgt und welcher zurückgestellt wird, und verteilt die Teilaufgaben passend zur aktuellen Lage auf vielversprechendere Richtungen um.
@@ -137,7 +136,7 @@ Forscher der Cloud Security Alliance haben die Taktik "selbstfinanzierender Agen
   src="/posts/how-artex-works/self-funding-keys.webp"
   width={1600}
   height={900}
-  alt="Illustration der ARTEX-Selbstfinanzierung: Spinnenbots ziehen geleakte API-Schlüssel aus offenen .env-Dateien eines Serverracks in den Pool der ARTEX-Konsole"
+  alt="ARTEX-Selbstfinanzierung über geleakte API-Schlüssel"
 />
 
 ## Und was ist mit der Zensur der KI-Agenten?
@@ -168,5 +167,5 @@ Am Ende läuft alles auf grundlegende Sicherheitsregeln hinaus: Für alle, die s
   src="/posts/how-artex-works/consoles-watch.webp"
   width={1600}
   height={900}
-  alt="Anime-Aleksandra auf dem Dach einer nächtlichen Stadt unter einem riesigen roten Cyber-Auge am Himmel, das Gebäude mit Laserstrahlen scannt"
+  alt="Massenhaftes Netzwerk-Scanning durch ARTEX-Konsolen"
 />

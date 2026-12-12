@@ -32,8 +32,7 @@ export const metadata = {
     "Aleksandra Seredkina",
   ],
   readingMinutes: 6,
-  coverAlt:
-    "Anime-style Aleksandra standing above a holographic world map with the ARTEX logo as red beams and spider-bots fan out across global network nodes",
+  coverAlt: "ARTEX autonomous penetration testing framework",
 };
 
 High-profile breaches are flooding the world right now, [in November-December the FBI issued an emergency advisory](https://www.ic3.gov/CSA/2026/261113.pdf) dedicated to the mass abuse of ARTEX, and major security vendors (Microsoft, Cloudflare, Cisco Talos, Trellix) published a series of reports on campaigns involving ARTEX.
@@ -71,28 +70,28 @@ The ARTEX backend is written in Go, the web UI in Next.js, and the database runs
     src="/posts/how-artex-works/ui-tasks.webp"
     width={1600}
     height={1000}
-    alt="ARTEX web UI: current pentest tasks dashboard showing statuses, goal progress, and discovered findings"
+    alt="ARTEX UI: current tasks"
   />
   <PostImage
     inGrid
     src="/posts/how-artex-works/ui-session.webp"
     width={1600}
     height={1000}
-    alt="ARTEX web UI: interactive main agent session chat alongside the planner and parallel worker agents"
+    alt="ARTEX UI: agent session and workers"
   />
   <PostImage
     inGrid
     src="/posts/how-artex-works/ui-traffic.webp"
     width={1600}
     height={1000}
-    alt="ARTEX web UI: global recording proxy log capturing all HTTP requests and responses against the target"
+    alt="ARTEX UI: HTTP traffic proxy"
   />
   <PostImage
     inGrid
     src="/posts/how-artex-works/ui-approvals.webp"
     width={1600}
     height={1000}
-    alt="ARTEX web UI: approval records log showing allowed, denied, and pending tool executions"
+    alt="ARTEX UI: command approval records"
   />
 </ImageGrid>
 
@@ -122,7 +121,7 @@ Worker agents run on the [ReAct](https://react-lm.github.io/) loop: thought -> a
   src="/posts/how-artex-works/react-architecture.webp"
   width={1920}
   height={1080}
-  alt="ARTEX architecture diagram (in Russian with English terms): 1. Operator goal & Planner/Worker roles, 2. Dual PostgreSQL memory graphs (Attack Surface Graph and Task Graph), 3. ReAct Thought-Action-Observation loop in Docker, 4. Goal completion & vulnerability report"
+  alt="ARTEX architecture and ReAct loop"
 />
 
 The planner doesn't just show up at the very start. Worker agents only get a limited number of cycles, usually 5-15, before finishing their sprint. Then the planner reviews the big picture across both graphs, decides which attack vector to push further and which one to shelve, and redistributes subtasks across workers toward more promising angles based on how things look right now.
@@ -137,7 +136,7 @@ Researchers at the Cloud Security Alliance documented a "self-funding agents" ta
   src="/posts/how-artex-works/self-funding-keys.webp"
   width={1600}
   height={900}
-  alt="Illustration of ARTEX self-funding: spider-bots siphoning leaked API keys out of exposed .env files on server racks into the ARTEX console pool"
+  alt="ARTEX self-funding via leaked API keys"
 />
 
 ## What about AI agent censorship?
@@ -168,5 +167,5 @@ At the end of the day, it all comes back to security fundamentals. For teams tha
   src="/posts/how-artex-works/consoles-watch.webp"
   width={1600}
   height={900}
-  alt="Anime-style Aleksandra on a rooftop overlooking a night city under a giant cybernetic red eye scanning buildings with laser beams"
+  alt="Mass network scanning by ARTEX consoles"
 />

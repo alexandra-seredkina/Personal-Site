@@ -84,15 +84,14 @@ export function PostImage({
         aria-label={alt}
         onClick={handleBackdropClick}
         onKeyDown={handleKeyDown}
-        className="m-auto max-h-[92dvh] w-[min(95vw,76rem)] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[92dvh] w-[min(95vw,76rem)] overflow-hidden rounded-2xl border border-line bg-bg p-0 text-fg shadow-2xl backdrop:bg-black/85 backdrop:backdrop-blur-sm"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-line bg-elevated px-4 py-3">
-          <p className="line-clamp-1 text-xs text-muted">{alt}</p>
+        <div className="relative flex max-h-[92dvh] items-center justify-center overflow-auto p-2 sm:p-4">
           <button
             type="button"
             onClick={closeModal}
             aria-label={t("close")}
-            className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg border border-line bg-surface text-fg transition hover:border-accent/60 hover:bg-white/10"
+            className="absolute top-3 right-3 z-10 grid size-9 cursor-pointer place-items-center rounded-lg border border-line bg-elevated/90 text-fg shadow-md backdrop-blur-sm transition hover:border-accent/60 hover:bg-elevated"
           >
             <svg
               aria-hidden="true"
@@ -105,16 +104,14 @@ export function PostImage({
               <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-        </div>
 
-        <div className="flex max-h-[calc(92dvh-4.5rem)] items-center justify-center overflow-auto bg-bg p-2 sm:p-4">
           <Image
             src={src}
             alt={alt}
             width={width}
             height={height}
             sizes="95vw"
-            className="max-h-[calc(92dvh-6.5rem)] w-auto max-w-full rounded-lg object-contain"
+            className="max-h-[calc(92dvh-2rem)] w-auto max-w-full rounded-lg object-contain"
           />
         </div>
       </dialog>

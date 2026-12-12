@@ -41,7 +41,7 @@
     "location": "Tiflis, Georgien · remote möglich",
     "ctaCv": "Lebenslauf herunterladen",
     "ctaContact": "Kontakt aufnehmen",
-    "characterAlt": "Anime-Illustration von Aleksandra mit kurzen roten Haaren und verschränkten Armen"
+    "characterAlt": "Aleksandra Seredkina"
   },
   "Stats": {
     "title": "Auf einen Blick",
@@ -130,7 +130,7 @@
     "screensLabel": "Screenshots",
     "zoom": "Screenshot vergrößern",
     "close": "Vorschau schließen",
-    "laptopAlt": "Anime-Aleksandra tippt auf einem Laptop",
+    "laptopAlt": "Aleksandra am Laptop",
     "items": {
       "shadowbox": {
         "title": "ShadowBox",
@@ -186,7 +186,7 @@
     "body": "Offen für AppSec- und Pentest-Stellen, freiberufliche Assessments und spannende Gespräche. Am schnellsten erreichen Sie mich per E-Mail oder Telegram.",
     "copy": "E-Mail-Adresse kopieren",
     "copied": "E-Mail-Adresse kopiert",
-    "waveAlt": "Anime-Aleksandra winkt zur Begrüßung"
+    "waveAlt": "Aleksandra Seredkina"
   },
   "Blog": {
     "title": "Blog",
@@ -195,7 +195,7 @@
     "readingTime": "{minutes} Min. Lesezeit",
     "back": "Alle Beiträge",
     "fallbackNotice": "Dieser Beitrag ist noch nicht übersetzt — hier die englische Version.",
-    "readingAlt": "Anime-Aleksandra liest Notizen",
+    "readingAlt": "Aleksandra mit Notizen",
     "articlesTitle": "Artikel",
     "linkedinTitle": "Von LinkedIn",
     "linkedinDescription": "Kurze Beiträge aus meinem LinkedIn — Labs, CTFs und Security-News. Im englischen Original.",
@@ -211,6 +211,6 @@
     "title": "404 — hier gibt es nichts auszunutzen",
     "body": "Die gesuchte Seite existiert nicht oder ist umgezogen.",
     "home": "Zur Startseite",
-    "lostAlt": "Anime-Aleksandra schaut verwirrt"
+    "lostAlt": "Seite nicht gefunden"
   }
 }

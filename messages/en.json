@@ -41,7 +41,7 @@
     "location": "Tbilisi, Georgia · remote-friendly",
     "ctaCv": "Download CV",
     "ctaContact": "Get in touch",
-    "characterAlt": "Anime-style illustration of Aleksandra with short red hair, arms crossed"
+    "characterAlt": "Aleksandra Seredkina"
   },
   "Stats": {
     "title": "At a glance",
@@ -130,7 +130,7 @@
     "screensLabel": "Screenshots",
     "zoom": "Enlarge screenshot",
     "close": "Close preview",
-    "laptopAlt": "Anime-style Aleksandra typing on a laptop",
+    "laptopAlt": "Aleksandra working on a laptop",
     "items": {
       "shadowbox": {
         "title": "ShadowBox",
@@ -186,7 +186,7 @@
     "body": "Open to AppSec and penetration-testing roles, freelance assessments and interesting conversations. The fastest way to reach me is e-mail or Telegram.",
     "copy": "Copy e-mail address",
     "copied": "E-mail address copied",
-    "waveAlt": "Anime-style Aleksandra waving hello"
+    "waveAlt": "Aleksandra Seredkina"
   },
   "Blog": {
     "title": "Blog",
@@ -195,7 +195,7 @@
     "readingTime": "{minutes} min read",
     "back": "All posts",
     "fallbackNotice": "This post is not translated yet — showing the English version.",
-    "readingAlt": "Anime-style Aleksandra reading notes",
+    "readingAlt": "Aleksandra reading notes",
     "articlesTitle": "Articles",
     "linkedinTitle": "From LinkedIn",
     "linkedinDescription": "Short posts mirrored from my LinkedIn — labs, CTFs and security news.",
@@ -211,6 +211,6 @@
     "title": "404 — nothing to exploit here",
     "body": "The page you are looking for does not exist or has moved.",
     "home": "Back to the home page",
-    "lostAlt": "Anime-style Aleksandra looking puzzled"
+    "lostAlt": "Page not found"
   }
 }
