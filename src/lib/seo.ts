@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { site } from "@/config/site";
+import { getSiteName, site } from "@/config/site";
 import { type Locale, routing } from "@/i18n/routing";
 
 /**
  * Shared social image (`app/opengraph-image.tsx`). Listed explicitly because metadata merges
  * shallowly: a page-level `openGraph` object would otherwise drop the inherited image.
  */
-const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: site.name };
+function defaultOgImage(locale: Locale) {
+  return { url: "/opengraph-image", width: 1200, height: 630, alt: getSiteName(locale) };
+}
 
 /** Open Graph expects `language_TERRITORY`. */
 const ogLocales: Record<Locale, string> = { en: "en_US", ru: "ru_RU", de: "de_DE" };
@@ -62,9 +64,11 @@ export function pageMetadata({
   keywords,
   locales = routing.locales,
   canonicalLocale = locale,
-  image = ogImage,
+  image,
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(localizedPath(canonicalLocale, path));
+  const authorName = getSiteName(locale);
+  const socialImage = image ?? defaultOgImage(locale);
   return {
     ...(title ? { title } : {}),
     description,
@@ -73,17 +77,23 @@ export function pageMetadata({
     openGraph: {
       type,
       url,
-      siteName: site.name,
+      siteName: authorName,
       locale: ogLocales[locale],
       alternateLocale: locales.filter((other) => other !== locale).map((other) => ogLocales[other]),
       description,
-      images: [image],
+      images: [socialImage],
       ...(title ? { title } : {}),
       ...(publishedTime ? { publishedTime } : {}),
       ...(type === "article"
         ? {
-            authors: [site.name],
+            authors: [authorName],
             ...(tags && tags.length > 0 ? { tags: [...tags] } : {}),
+          }
+        : {}),
+      ...(type === "profile"
+        ? {
+            firstName: site.firstNames[locale],
+            lastName: site.lastNames[locale],
           }
         : {}),
     },
@@ -91,7 +101,7 @@ export function pageMetadata({
       card: "summary_large_image",
       ...(title ? { title } : {}),
       description,
-      images: [image.url],
+      images: [socialImage.url],
     },
   };
 }

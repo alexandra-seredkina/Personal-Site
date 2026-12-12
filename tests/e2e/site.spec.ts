@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const pages = ["/", "/blog", "/blog/artex-ai-breach-wave"];
+const pages = ["/", "/blog", "/blog/artex-ai-breach-wave", "/blog/how-artex-works"];
 const locales = [
   { prefix: "", lang: "en" },
   { prefix: "/ru", lang: "ru" },
@@ -67,10 +67,34 @@ test("draft posts return 404 and are omitted from sitemap and feed", async ({ pa
   expect(response?.status()).toBe(404);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/blog/artex-ai-breach-wave");
+  expect(sitemap).toContain("/blog/how-artex-works");
   expect(sitemap).not.toContain("faust-ctf-2026-imc");
   const cover = await request.get("/posts/artex-ai-breach-wave.jpg");
   expect(cover.status()).toBe(200);
   expect(cover.headers()["cross-origin-resource-policy"]).toBe("cross-origin");
+  const newCover = await request.get("/posts/how-artex-works.jpg");
+  expect(newCover.status()).toBe(200);
+  expect(newCover.headers()["cross-origin-resource-policy"]).toBe("cross-origin");
+});
+
+test("Russian locale displays and indexes the Cyrillic author name", async ({ page }) => {
+  await page.goto("/ru");
+  await expect(page.locator("h1")).toContainText("Александра Серёдкина");
+  await expect(page).toHaveTitle(/Александра Серёдкина/);
+  const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
+  expect(jsonLd).toContain('"name":"Александра Серёдкина"');
+});
+
+test("how-artex-works sets og:image and renders all inline illustrations", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/ru/blog/how-artex-works");
+  const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(ogImage).toContain("/posts/how-artex-works.jpg");
+  const coverResp = await request.get(new URL(ogImage ?? "").pathname);
+  expect(coverResp.status()).toBe(200);
+  await expect(page.locator("article img:visible")).toHaveCount(8);
 });
 
 test("machine-readable files and the CV are served", async ({ request }) => {

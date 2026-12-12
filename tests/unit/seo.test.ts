@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { site } from "@/config/site";
+import { getSiteName, site } from "@/config/site";
 import { languageAlternates, localizedPath, pageMetadata } from "@/lib/seo";
 
 describe("localizedPath", () => {
@@ -45,8 +45,19 @@ describe("pageMetadata", () => {
     expect(meta.keywords).toEqual(["ARTEX", "ИИ-взломы"]);
     expect(meta.openGraph).toMatchObject({
       type: "article",
-      authors: [site.name],
+      siteName: "Александра Серёдкина",
+      authors: [getSiteName("ru")],
       tags: ["artex", "appsec"],
+    });
+  });
+
+  it("uses the Latin author name for English and German locales", () => {
+    const meta = pageMetadata({ locale: "en", path: "/", description: "Desc", type: "profile" });
+    expect(meta.openGraph).toMatchObject({
+      type: "profile",
+      siteName: "Aleksandra Seredkina",
+      firstName: "Aleksandra",
+      lastName: "Seredkina",
     });
   });
 });

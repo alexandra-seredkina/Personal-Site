@@ -8,7 +8,7 @@ import { Background } from "@/components/layout/background";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionProvider } from "@/components/motion/motion-provider";
-import { site } from "@/config/site";
+import { getSiteName, site } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 
@@ -18,14 +18,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Meta" });
+  const authorName = getSiteName(locale);
 
   return {
     metadataBase: new URL(site.url),
-    title: { default: t("title"), template: `%s — ${site.name}` },
+    title: { default: t("title"), template: `%s — ${authorName}` },
     description: t("description"),
-    applicationName: site.name,
-    authors: [{ name: site.name, url: site.url }],
-    creator: site.name,
+    applicationName: authorName,
+    authors: [{ name: authorName, url: site.url }],
+    creator: authorName,
     alternates: { types: { "application/rss+xml": "/feed.xml" } },
     robots: site.noindex
       ? { index: false, follow: false }

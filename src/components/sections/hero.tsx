@@ -1,6 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { heroOrbit } from "@/config/profile";
-import { site } from "@/config/site";
+import { getSiteName, site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { BrandIcon } from "../icons/brand-icon";
 import { DownloadIcon, MailIcon, PinIcon } from "../icons/ui-icons";
@@ -64,7 +64,8 @@ function HeroScene({ alt }: { alt: string }) {
 }
 
 export async function Hero() {
-  const t = await getTranslations("Hero");
+  const [t, locale] = await Promise.all([getTranslations("Hero"), getLocale()]);
+  const authorName = getSiteName(locale);
 
   return (
     <section aria-labelledby="hero-title" className="relative overflow-x-clip pt-10 pb-10 sm:pt-16">
@@ -78,7 +79,7 @@ export async function Hero() {
           <h1 id="hero-title" className="mt-6 font-display font-bold tracking-tight">
             <span className="block text-lg font-medium text-muted sm:text-xl">{t("greeting")}</span>
             <span className="mt-2 block text-[2.6rem] leading-[1.05] text-balance min-[400px]:text-5xl sm:text-6xl xl:text-7xl">
-              <span className="text-gradient">{site.name}</span>
+              <span className="text-gradient">{authorName}</span>
             </span>
           </h1>
 

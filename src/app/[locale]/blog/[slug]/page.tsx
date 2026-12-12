@@ -6,7 +6,7 @@ import { ArrowLeftIcon } from "@/components/icons/ui-icons";
 import { JsonLd } from "@/components/json-ld";
 import { Container } from "@/components/ui/container";
 import { Tag } from "@/components/ui/tag";
-import { site } from "@/config/site";
+import { getSiteName } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDate } from "@/lib/format";
@@ -64,7 +64,7 @@ export default async function PostPage({ params }: Props) {
       />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: site.name, url: absoluteUrl(localizedPath(locale, "/")) },
+          { name: getSiteName(locale), url: absoluteUrl(localizedPath(locale, "/")) },
           { name: t("title"), url: absoluteUrl(localizedPath(locale, "/blog")) },
           { name: meta.title, url },
         ])}

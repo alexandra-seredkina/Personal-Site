@@ -8,7 +8,7 @@ import { Character } from "@/components/ui/character";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PublishingLinks } from "@/components/ui/social-links";
-import { site } from "@/config/site";
+import { getSiteName } from "@/config/site";
 import { linkedinPosts } from "@/content/linkedin";
 import type { Locale } from "@/i18n/routing";
 import { breadcrumbJsonLd } from "@/lib/json-ld";
@@ -33,7 +33,7 @@ export default async function BlogPage({ params }: Props) {
     <Container className="max-w-4xl py-12 sm:py-16">
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: site.name, url: absoluteUrl(localizedPath(locale, "/")) },
+          { name: getSiteName(locale), url: absoluteUrl(localizedPath(locale, "/")) },
           { name: t("title"), url: absoluteUrl(localizedPath(locale, "/blog")) },
         ])}
       />

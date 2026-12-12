@@ -1,7 +1,17 @@
 {
   "Meta": {
     "title": "Aleksandra Seredkina — Application Security Engineer & Penetrationstesterin",
-    "description": "Application Security Engineer und Penetrationstesterin für Web und APIs mit über 4 Jahren Softwareentwicklung. DevSecOps, Secure Code Reviews, OWASP Top 10. Top 2 % auf TryHackMe."
+    "description": "Application Security Engineer und Penetrationstesterin für Web und APIs mit über 4 Jahren Softwareentwicklung. DevSecOps, Secure Code Reviews, OWASP Top 10. Top 2 % auf TryHackMe.",
+    "keywords": [
+      "Aleksandra Seredkina",
+      "Alexandra Seredkina",
+      "Александра Серёдкина",
+      "Application Security Engineer",
+      "Penetrationstesterin",
+      "Web-Pentest",
+      "API-Sicherheit",
+      "DevSecOps"
+    ]
   },
   "Nav": {
     "stack": "Stack",

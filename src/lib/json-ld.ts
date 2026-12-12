@@ -1,4 +1,4 @@
-import { sameAs, site } from "@/config/site";
+import { getAlternateNames, getSiteName, sameAs, site } from "@/config/site";
 import { absoluteUrl } from "./seo";
 
 type JsonLd = Record<string, unknown>;
@@ -13,13 +13,13 @@ export function serializeJsonLd(data: JsonLd): string {
     .replace(/\u2029/g, "\\u2029");
 }
 
-export function personJsonLd(jobTitle: string, description: string): JsonLd {
+export function personJsonLd(jobTitle: string, description: string, locale?: string): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${site.url}/#person`,
-    name: site.name,
-    alternateName: site.alternateNames,
+    name: getSiteName(locale),
+    alternateName: getAlternateNames(locale),
     url: site.url,
     email: `mailto:${site.email}`,
     jobTitle,
@@ -59,8 +59,8 @@ export function websiteJsonLd(input: {
         "@type": "WebSite",
         "@id": `${site.url}/#website`,
         url: input.url,
-        name: site.name,
-        alternateName: ["seredkina.dev", ...site.alternateNames],
+        name: getSiteName(input.locale),
+        alternateName: ["seredkina.dev", ...getAlternateNames(input.locale)],
         description: input.description,
         inLanguage: input.locale,
         publisher: { "@id": `${site.url}/#person` },
@@ -116,7 +116,8 @@ export function articleJsonLd(input: {
     author: {
       "@id": `${site.url}/#person`,
       "@type": "Person",
-      name: site.name,
+      name: getSiteName(input.locale),
+      alternateName: getAlternateNames(input.locale),
       url: site.url,
       sameAs,
     },

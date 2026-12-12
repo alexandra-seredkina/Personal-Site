@@ -1,0 +1,172 @@
+export const metadata = {
+  title: "How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting",
+  description:
+    "Inside the ARTEX autonomous pentesting framework: Go planner and ReAct workers, dual PostgreSQL memory graphs, self-funding API key theft, and practical OPSEC.",
+  date: "2026-12-13",
+  tags: [
+    "artex",
+    "ai-security",
+    "pentest",
+    "appsec",
+    "cybersecurity",
+    "opsec",
+    "devsecops",
+  ],
+  keywords: [
+    "ARTEX",
+    "what is ARTEX",
+    "how ARTEX works",
+    "ARTEX architecture",
+    "autonomous penetration testing",
+    "AI pentesting framework",
+    "ReAct AI agents",
+    "PostgreSQL attack surface graph",
+    "DeepSeek pentesting",
+    "self-funding AI agents",
+    "defending against ARTEX",
+    "CrowdSec",
+    "Fail2ban",
+    "honeypot",
+    "tar-pit",
+    "server hardening",
+    "Aleksandra Seredkina",
+  ],
+  readingMinutes: 6,
+  coverAlt:
+    "Anime-style Aleksandra standing above a holographic world map with the ARTEX logo as red beams and spider-bots fan out across global network nodes",
+};
+
+High-profile breaches are flooding the world right now, [in November-December the FBI issued an emergency advisory](https://www.ic3.gov/CSA/2026/261113.pdf) dedicated to the mass abuse of ARTEX, and major security vendors (Microsoft, Cloudflare, Cisco Talos, Trellix) published a series of reports on campaigns involving ARTEX.
+
+The developer originally released ARTEX online as a legitimate pentesting tool, it immediately gained recognition and started spreading, then a wave of mass abuse kicked off and the developer panicked and deleted the code, though by that point it had already branched out into thousands of forks.
+
+ARTEX drastically lowered the barrier to entry, the time, and the cost of an attack. You just type a target into a chat with an AI agent in plain text and say what result you expect. On its own, it hunts for vulnerabilities, chains complex exploits together, runs recon, tries to bypass WAFs, brute-forces passwords, switches tactics, adapts payloads to specific conditions, escalates privileges, and establishes persistence.
+
+According to the FBI, Google, and Microsoft, attacks that used to require a team of seasoned hackers and took weeks now run automatically with ARTEX in **15 minutes – 3 hours** from initial recon to privileged access
+
+If the barrier to entry and the speed make total sense - replacing complex tools and technologies that take years to master with a simple chat and agents firing 270+ commands per hour, versus a human typing 10-30 commands per hour. What about the cost?:
+
+- A targeted hack against a single target runs from $2 to $20. [In tests by security firm Bridewell](https://www.bridewell.com/insights/blogs/detail/artex--the-ai-guardrails-are-not-failing.-they-are-being-routed-around) on cheap models (like DeepSeek), for $10 - $20 an agent can continuously scan and attack a target for two full days straight.
+- A two-week campaign (10 targets) runs $700 - $1,500. [According to Check Point Research](https://www.winzheng.com/en/article/claude-guardrail-switch-deepseek-artex-apple-certificates), in October 2026 a hacker spun up two ARTEX consoles on DeepSeek v4.1 Flash and Kimi K3.1 Pro. Over 15 days, the agents breached 10 gray-market certificate shops and stole over 300 Apple code-signing certificates and 190,000 accounts.
+
+Plenty of IT companies blew off security for years, and honestly, it made sense - a team of seasoned hackers isn't going to waste time on a small web-dev shop building websites. Attacking them simply wasn't worth the effort, they knew that themselves, and could often afford to neglect security. Now that's a luxury: when wrecking your business costs $2 - $20, the economics flip completely.
+
+My personal prediction is that the internet is about to get hit by a wave of ransomware attacks and extortion demands. A small IT company that skimped on security simply because of how small it is won't be able to keep operating on encrypted infrastructure, and even if it has backups, it almost certainly never rehearsed a fast restore and will sit idle in downtime. Faced with a $2,000 - $4,000 ransom demand, a company like that might seriously consider paying up, especially if things were really bad inside and ARTEX reached the backups too.
+
+With that kind of ROI and ease of execution, mass attacks are inevitable.
+
+That turned into a long intro, so let's get to the main thing), the reason we're all here. What is this magic thing called ARTEX, and what makes it so effective.
+
+## What is ARTEX ?
+
+ARTEX is an autonomous penetration testing framework. Importantly, it is not an AI model - it's the environment an AI model works inside. Think of it as sitting any AI model ( most often DeepSeek ) down at a desk and handing it a toolkit, rules on what to do and how to do it, and what outcome we want.
+
+In essence, ARTEX is the conductor and the rulebook organizing how AI agents operate together. Which models power those agents is entirely up to you.
+
+The ARTEX backend is written in Go, the web UI in Next.js, and the database runs on PostgreSQL. The interface looks like this:
+
+<ImageGrid>
+  <PostImage
+    inGrid
+    src="/posts/how-artex-works/ui-tasks.webp"
+    width={1600}
+    height={1000}
+    alt="ARTEX web UI: current pentest tasks dashboard showing statuses, goal progress, and discovered findings"
+  />
+  <PostImage
+    inGrid
+    src="/posts/how-artex-works/ui-session.webp"
+    width={1600}
+    height={1000}
+    alt="ARTEX web UI: interactive main agent session chat alongside the planner and parallel worker agents"
+  />
+  <PostImage
+    inGrid
+    src="/posts/how-artex-works/ui-traffic.webp"
+    width={1600}
+    height={1000}
+    alt="ARTEX web UI: global recording proxy log capturing all HTTP requests and responses against the target"
+  />
+  <PostImage
+    inGrid
+    src="/posts/how-artex-works/ui-approvals.webp"
+    width={1600}
+    height={1000}
+    alt="ARTEX web UI: approval records log showing allowed, denied, and pending tool executions"
+  />
+</ImageGrid>
+
+## How does ARTEX work?
+
+First, the operator ( you ) sets a goal in plain text. That text gets handed to the planner agent
+
+- **The planner agent** doesn't run commands itself; it looks at the big picture, drafts an attack plan, slices it into small subtasks, and hands them out to worker agents.
+- **Worker agents** are just the grunts: they get their tasks from the planner along with access to a system shell packed with utilities ( nmap, sqlmap, curl, python, etc. )
+
+### How the memory works
+
+To keep track of results from previous commands, ARTEX uses a memory schema built out of two graphs stored in postgresql
+
+- **Recon graph:** stores every asset uncovered so far - subdomains, open ports, running services, software versions, directories, etc.
+
+- **Task graph:** a tree of attack steps tracking what has already been tested, what worked, and what hit a dead end. That keeps agents from walking in circles and repeating the exact same actions.
+
+### Worker agents
+
+Worker agents run on the [ReAct](https://react-lm.github.io/) loop: thought -> action -> observation. Step by step:
+1. Reasoning: the AI agent looks at its assigned task, what has already been tried, and which assets already sit in memory, then decides what to do right now
+2. Action: it generates a shell command for the task and ARTEX executes it inside a Docker container
+3. Observation: the worker reads the command output and writes the result back into memory ( the graph )
+
+<PostImage
+  src="/posts/how-artex-works/react-architecture.webp"
+  width={1920}
+  height={1080}
+  alt="ARTEX architecture diagram (in Russian with English terms): 1. Operator goal & Planner/Worker roles, 2. Dual PostgreSQL memory graphs (Attack Surface Graph and Task Graph), 3. ReAct Thought-Action-Observation loop in Docker, 4. Goal completion & vulnerability report"
+/>
+
+The planner doesn't just show up at the very start. Worker agents only get a limited number of cycles, usually 5-15, before finishing their sprint. Then the planner reviews the big picture across both graphs, decides which attack vector to push further and which one to shelve, and redistributes subtasks across workers toward more promising angles based on how things look right now.
+
+As soon as one of the workers lands a result ( whether that's pulling data, getting into an admin panel, or exploiting a vulnerability ), it hands the finding up to the planner. The planner traces the full chain across the graphs and compiles a report listing every hole found and the exact commands executed.
+
+## Self-funding
+
+Researchers at the Cloud Security Alliance documented a "self-funding agents" tactic. Attackers point ARTEX at mass-scanning for leaked API keys ( hunting exposed `.env` files and the like ), and once found, those stolen keys get loaded straight into ARTEX's own key pool to pay for subsequent attacks. That's one more headache for small companies: earlier I wrote that attacking a small unprotected business might cost just a couple of bucks, and as we can see here, it can end up costing nothing at all. Better yet, if the victim company runs AI agents internally, breaching them via ARTEX lets attackers steal their API keys on the way out and pay off the attack entirely.
+
+<PostImage
+  src="/posts/how-artex-works/self-funding-keys.webp"
+  width={1600}
+  height={900}
+  alt="Illustration of ARTEX self-funding: spider-bots siphoning leaked API keys out of exposed .env files on server racks into the ARTEX console pool"
+/>
+
+## What about AI agent censorship?
+
+**There is no hardcore jailbreak under the hood of ARTEX.** The framework simply convinces the AI agent that this is a "legitimate security audit authorized by the owner" and leaves it at that. Modern AI safety filters turned out to be helpless against polite framing - models happily write exploits as long as you ask within the context of a "security assessment".
+
+## How to fight back?
+
+Right now, ARTEX's biggest blind spot is that it can't tell honeypots apart ( deliberately vulnerable isolated decoy systems ), so defenders wire up instant auto-bans whenever anything touches the decoy endpoints.
+
+One defense worth singling out is tar-pits, which I find pretty amusing - for instance, a fake web server with infinitely nested directories. It creates the illusion that the server is vulnerable and leaking real data ( directories ) , so the AI keeps digging deeper to see what's inside and gets stuck in a loop, burning billions of tokens and hours of compute.
+
+Still, I'm convinced that won't work forever. Sooner or later smarter models will learn to spot traps like that and deliberately ignore honeypots and dead-end branches. That's why it matters to focus less on "How do we trick and trap ARTEX" and more on defending properly overall.
+
+**The ARTEX framework isn't a genius, it isn't some unstoppable machine, and it doesn't know how to invent unknown vulnerabilities out of thin air.** We just broke down how it works: it inspects an application and tests hypotheses. Hand it a server running nothing but the latest SSH with every other port closed and a strong credential setup, and no matter what it tries or how hard it pushes, it isn't getting inside.
+
+So solid OPSEC shuts ARTEX down hard. My advice on defending against pentest frameworks like this boils down to shrinking your attack surface:
+- Hardening - nothing unnecessary should be reachable from the internet: no dashboards, no password managers, everything internal to the company belongs behind a VPN. Close every unused port, enforce least privilege, allow SSH by keys only. Any information a user doesn't need shouldn't be exposed - strip headers like `Server`, `X-Powered-By`, `X-AspNet-Version`
+- IPS / Fail2ban / CrowdSec - AI-generated traffic looks blatantly anomalous: it stuffs unusual special characters into requests and scans ports, and tools like CrowdSec ban the attacker's IP on sight for that behavior
+- As I mentioned above, Honeypots - while they still work well, use them. Spin up a decoy web service a normal user would never touch in real life; an AI agent will definitely poke it, giving you a clean trigger to block the source
+- Rate Limiting - 270+ commands per hour don't go unnoticed. All that load hits your server from ARTEX running waves of fuzzers and scanners - a regular user never generates traffic like that. Rate limiting requests slows the framework down dramatically
+
+## Conclusion
+
+At the end of the day, it all comes back to security fundamentals. For teams that were already doing the basics right, nothing really changes and no pentest framework is going to scare them. **Everyone who blew off security for years, though, is literally on the clock today** - over 8,400 ARTEX consoles are running live right now, around 150 new ones pop up every single day on average, and that daily rate is only going up.
+
+<PostImage
+  src="/posts/how-artex-works/consoles-watch.webp"
+  width={1600}
+  height={900}
+  alt="Anime-style Aleksandra on a rooftop overlooking a night city under a giant cybernetic red eye scanning buildings with laser beams"
+/>

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
-import { site } from "@/config/site";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteName, site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { DownloadIcon } from "../icons/ui-icons";
 import { buttonClassName } from "../ui/button";
@@ -13,14 +13,15 @@ const navLinkClass =
   "rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-white/5 hover:text-fg";
 
 export async function SiteHeader() {
-  const t = await getTranslations("Nav");
+  const [t, locale] = await Promise.all([getTranslations("Nav"), getLocale()]);
+  const authorName = getSiteName(locale);
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/70 backdrop-blur-xl">
       <Container className="flex h-16 items-center gap-6">
         <Link href="/" className="flex items-center gap-2.5 font-display text-sm font-bold">
           <Image src="/logo.png" alt="" width={96} height={96} priority className="size-8" />
-          <span className="sr-only sm:not-sr-only">{site.name}</span>
+          <span className="sr-only sm:not-sr-only">{authorName}</span>
         </Link>
 
         <nav aria-label={t("menu")} className="hidden flex-1 lg:block">

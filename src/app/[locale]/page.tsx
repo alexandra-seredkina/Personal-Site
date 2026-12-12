@@ -18,7 +18,13 @@ type Props = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Meta" });
-  return pageMetadata({ locale, path: "/", description: t("description"), type: "profile" });
+  return pageMetadata({
+    locale,
+    path: "/",
+    description: t("description"),
+    keywords: t.raw("keywords") as string[],
+    type: "profile",
+  });
 }
 
 export default async function HomePage({ params }: Props) {
@@ -41,7 +47,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={personJsonLd(hero("role"), meta("description"))} />
+      <JsonLd data={personJsonLd(hero("role"), meta("description"), locale)} />
       <JsonLd
         data={websiteJsonLd({
           locale,

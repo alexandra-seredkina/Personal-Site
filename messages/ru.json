@@ -1,7 +1,18 @@
 {
   "Meta": {
     "title": "Александра Серёдкина — Application Security Engineer и пентестер",
-    "description": "Специалист по безопасности приложений (AppSec) и пентестер веб-приложений и API с опытом разработки больше 4 лет. DevSecOps, ревью безопасности кода, OWASP Top 10. Топ-2% на TryHackMe."
+    "description": "Специалист по безопасности приложений (AppSec) и пентестер веб-приложений и API с опытом разработки больше 4 лет. DevSecOps, ревью безопасности кода, OWASP Top 10. Топ-2% на TryHackMe.",
+    "keywords": [
+      "Александра Серёдкина",
+      "Александра Середкина",
+      "Aleksandra Seredkina",
+      "Alexandra Seredkina",
+      "Application Security Engineer",
+      "AppSec инженер",
+      "пентестер",
+      "безопасность веб-приложений",
+      "DevSecOps"
+    ]
   },
   "Nav": {
     "stack": "Стек",

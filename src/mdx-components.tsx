@@ -1,5 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import type { ComponentProps } from "react";
+import { ImageGrid, PostImage } from "@/components/mdx/post-image";
 
 function Anchor({ href = "", ...props }: ComponentProps<"a">) {
   const external = /^https?:\/\//.test(href);
@@ -24,6 +25,8 @@ function Input(props: ComponentProps<"input">) {
 const components: MDXComponents = {
   a: Anchor,
   input: Input,
+  PostImage,
+  ImageGrid,
 };
 
 export function useMDXComponents(): MDXComponents {
