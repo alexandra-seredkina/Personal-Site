@@ -133,6 +133,16 @@
     "close": "Закрыть окно",
     "laptopAlt": "Александра за ноутбуком",
     "items": {
+      "fintech": {
+        "title": "FinTech DevOps Lab",
+        "body": "Отказоустойчивый агрегатор платежей и DevSecOps-стенд в Timeweb Cloud, полностью описанный в Terraform. HA Kubernetes (AntiAffinity, PDB, HPA 2→6), PostgreSQL 17 HA с защитой от двойных списаний по Idempotency-Key, буфер Apache Kafka (retry/DLQ), 7-этапный пайплайн Jenkins с авто-откатом и мониторинг Prometheus/Grafana/Telegram (включая контроль инодов df -i).",
+        "screens": {
+          "architecture": {
+            "label": "Архитектура",
+            "alt": "Пошаговая схема отказоустойчивой платёжной архитектуры: GitHub, DevSecOps Jenkins, Terraform, приватная сеть Timeweb VPC, HA Kubernetes, PostgreSQL HA, Apache Kafka, внешний банк и мониторинг Prometheus/Grafana/Telegram"
+          }
+        }
+      },
       "shadowbox": {
         "title": "ShadowBox",
         "body": "Self-hosted сервис анонимной zero-knowledge почты с отдельными алиасами под каждый сайт и без привязки телефона. Postfix шифрует входящие письма на лету через X25519 / XChaCha20-Poly1305, а ключи Argon2id + WebCrypto живут только в браузере.",

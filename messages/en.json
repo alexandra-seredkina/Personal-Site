@@ -132,6 +132,16 @@
     "close": "Close preview",
     "laptopAlt": "Aleksandra working on a laptop",
     "items": {
+      "fintech": {
+        "title": "FinTech DevOps Lab",
+        "body": "Zero-downtime payment aggregator & DevSecOps cloud lab provisioned via Terraform on Timeweb Cloud. HA Kubernetes (AntiAffinity, PDB, HPA 2→6), PostgreSQL 17 HA with Idempotency-Key double-spend protection, Apache Kafka retry/DLQ buffer, 7-stage Jenkins DevSecOps pipeline with auto-rollback, and Prometheus/Grafana/Telegram alerting (including df -i inode tracking).",
+        "screens": {
+          "architecture": {
+            "label": "Architecture",
+            "alt": "Zero-downtime FinTech payment architecture diagram showing GitHub, DevSecOps Jenkins, Terraform, Timeweb VPC, HA Kubernetes, PostgreSQL HA, Apache Kafka, External Bank, and Prometheus/Grafana/Telegram monitoring"
+          }
+        }
+      },
       "shadowbox": {
         "title": "ShadowBox",
         "body": "Self-hosted zero-knowledge anonymous e-mail service with per-site aliases and no phone requirement. Postfix encrypts inbound mail on arrival with X25519 / XChaCha20-Poly1305 while Argon2id + WebCrypto keys stay strictly in the browser.",

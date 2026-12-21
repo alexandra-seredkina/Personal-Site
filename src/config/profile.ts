@@ -228,6 +228,23 @@ export type ProjectScreen = {
 
 export const projects = [
   {
+    id: "fintech",
+    tags: [
+      "Terraform",
+      "Kubernetes",
+      "PostgreSQL HA",
+      "Apache Kafka",
+      "Jenkins",
+      "DevSecOps",
+      "Prometheus",
+      "Grafana",
+    ],
+    links: [{ id: "source", href: "https://github.com/alexandra-seredkina/fintech-devops-lab" }],
+    screens: [
+      { id: "architecture", src: "/projects/fintech-architecture.webp", width: 1280, height: 720 },
+    ],
+  },
+  {
     id: "shadowbox",
     tags: [
       "NestJS",

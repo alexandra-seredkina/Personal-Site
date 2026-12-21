@@ -132,6 +132,16 @@
     "close": "Vorschau schließen",
     "laptopAlt": "Aleksandra am Laptop",
     "items": {
+      "fintech": {
+        "title": "FinTech DevOps Lab",
+        "body": "Ausfallsicherer Zahlungsaggregator und DevSecOps-Cloud-Lab, vollständig per Terraform in der Timeweb Cloud bereitgestellt. HA-Kubernetes (AntiAffinity, PDB, HPA 2→6), PostgreSQL 17 HA mit Idempotency-Key-Schutz vor Doppelabbuchungen, Apache-Kafka-Puffer (Retry/DLQ), 7-stufige Jenkins-DevSecOps-Pipeline mit Auto-Rollback sowie Prometheus/Grafana/Telegram-Alerting (inkl. df -i Inode-Überwachung).",
+        "screens": {
+          "architecture": {
+            "label": "Architektur",
+            "alt": "Architekturdiagramm eines ausfallsicheren FinTech-Zahlungsaggregators mit GitHub, DevSecOps Jenkins, Terraform, Timeweb VPC, HA-Kubernetes, PostgreSQL HA, Apache Kafka, externer Bank und Prometheus/Grafana/Telegram-Monitoring"
+          }
+        }
+      },
       "shadowbox": {
         "title": "ShadowBox",
         "body": "Selbst gehosteter anonymer Zero-Knowledge-E-Mail-Dienst mit eigenen Aliasen pro Website und ohne Telefonnummer. Postfix verschlüsselt eingehende Mails sofort mit X25519 / XChaCha20-Poly1305, während Argon2id- und WebCrypto-Schlüssel ausschließlich im Browser bleiben.",
