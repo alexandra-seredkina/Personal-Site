@@ -217,13 +217,14 @@ export const ctfs = [
 
 export type CtfId = (typeof ctfs)[number]["id"];
 
-export type ProjectLinkId = "backend" | "frontend" | "source";
+export type ProjectLinkId = "backend" | "frontend" | "source" | "video";
 
 export type ProjectScreen = {
   id: string;
   src: string;
   width: number;
   height: number;
+  videoHref?: string;
 };
 
 export const projects = [
@@ -239,8 +240,18 @@ export const projects = [
       "Prometheus",
       "Grafana",
     ],
-    links: [{ id: "source", href: "https://github.com/alexandra-seredkina/fintech-devops-lab" }],
+    links: [
+      { id: "video", href: "https://www.youtube.com/watch?v=YXM0JoLv6lE" },
+      { id: "source", href: "https://github.com/alexandra-seredkina/fintech-devops-lab" },
+    ],
     screens: [
+      {
+        id: "video",
+        src: "/projects/fintech-video.webp",
+        width: 1280,
+        height: 720,
+        videoHref: "https://www.youtube.com/watch?v=YXM0JoLv6lE",
+      },
       { id: "architecture", src: "/projects/fintech-architecture.webp", width: 1280, height: 720 },
     ],
   },

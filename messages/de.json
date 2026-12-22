@@ -139,6 +139,10 @@
           "architecture": {
             "label": "Architektur",
             "alt": "Architekturdiagramm eines ausfallsicheren FinTech-Zahlungsaggregators mit GitHub, DevSecOps Jenkins, Terraform, Timeweb VPC, HA-Kubernetes, PostgreSQL HA, Apache Kafka, externer Bank und Prometheus/Grafana/Telegram-Monitoring"
+          },
+          "video": {
+            "label": "Video-Demo",
+            "alt": "Live-Cloud-Walkthrough zu Zero-Downtime FinTech DevOps auf YouTube ansehen"
           }
         }
       },
@@ -178,7 +182,8 @@
           }
         }
       }
-    }
+    },
+    "video": "YouTube-Demo"
   },
   "Writing": {
     "eyebrow": "beiträge",

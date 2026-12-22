@@ -11,6 +11,7 @@ export type GalleryScreen = {
   height: number;
   label: string;
   alt: string;
+  videoHref?: string;
 };
 
 type Props = {
@@ -88,41 +89,71 @@ export function ProjectGallery({
           </fieldset>
         </div>
 
-        <button
-          type="button"
-          onClick={openModal}
-          aria-label={`${zoomLabel}: ${current.alt}`}
-          className="group/shot relative block aspect-16/10 w-full cursor-zoom-in overflow-hidden bg-bg text-left"
-        >
-          <Image
-            key={current.id}
-            src={current.src}
-            alt=""
-            width={current.width}
-            height={current.height}
-            sizes="(min-width: 1024px) 520px, 100vw"
-            className="size-full object-cover object-top transition duration-300 motion-safe:group-hover/shot:scale-[1.02]"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute right-2.5 bottom-2.5 grid size-8 place-items-center rounded-lg border border-line bg-elevated text-fg opacity-85 shadow-md transition group-hover/shot:border-accent/60 group-hover/shot:opacity-100"
+        {current.videoHref ? (
+          <a
+            href={current.videoHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={current.alt}
+            className="group/shot relative block aspect-16/10 w-full cursor-pointer overflow-hidden bg-bg text-left"
           >
-            <svg
+            <Image
+              key={current.id}
+              src={current.src}
+              alt=""
+              width={current.width}
+              height={current.height}
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="size-full object-cover object-center transition duration-300 motion-safe:group-hover/shot:scale-[1.03]"
+            />
+            <span
               aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="size-4"
+              className="pointer-events-none absolute inset-0 grid place-items-center bg-black/20 transition group-hover/shot:bg-black/10"
             >
-              <path
-                d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-        </button>
+              <span className="grid size-14 place-items-center rounded-full border border-white/25 bg-accent-strong/95 text-white shadow-xl shadow-black/50 transition duration-200 group-hover/shot:scale-110">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 size-6">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </span>
+            </span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={openModal}
+            aria-label={`${zoomLabel}: ${current.alt}`}
+            className="group/shot relative block aspect-16/10 w-full cursor-zoom-in overflow-hidden bg-bg text-left"
+          >
+            <Image
+              key={current.id}
+              src={current.src}
+              alt=""
+              width={current.width}
+              height={current.height}
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="size-full object-cover object-top transition duration-300 motion-safe:group-hover/shot:scale-[1.02]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2.5 bottom-2.5 grid size-8 place-items-center rounded-lg border border-line bg-elevated text-fg opacity-85 shadow-md transition group-hover/shot:border-accent/60 group-hover/shot:opacity-100"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="size-4"
+              >
+                <path
+                  d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          </button>
+        )}
       </div>
 
       <dialog

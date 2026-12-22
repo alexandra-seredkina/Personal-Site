@@ -140,6 +140,10 @@
           "architecture": {
             "label": "Архитектура",
             "alt": "Пошаговая схема отказоустойчивой платёжной архитектуры: GitHub, DevSecOps Jenkins, Terraform, приватная сеть Timeweb VPC, HA Kubernetes, PostgreSQL HA, Apache Kafka, внешний банк и мониторинг Prometheus/Grafana/Telegram"
+          },
+          "video": {
+            "label": "Видео-демо",
+            "alt": "Смотреть живое облачное демо Zero-Downtime FinTech DevOps на YouTube"
           }
         }
       },
@@ -179,7 +183,8 @@
           }
         }
       }
-    }
+    },
+    "video": "YouTube-демо"
   },
   "Writing": {
     "eyebrow": "статьи",

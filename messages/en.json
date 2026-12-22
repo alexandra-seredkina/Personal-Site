@@ -139,6 +139,10 @@
           "architecture": {
             "label": "Architecture",
             "alt": "Zero-downtime FinTech payment architecture diagram showing GitHub, DevSecOps Jenkins, Terraform, Timeweb VPC, HA Kubernetes, PostgreSQL HA, Apache Kafka, External Bank, and Prometheus/Grafana/Telegram monitoring"
+          },
+          "video": {
+            "label": "Video Demo",
+            "alt": "Watch the Zero-Downtime FinTech DevOps live cloud walkthrough on YouTube"
           }
         }
       },
@@ -178,7 +182,8 @@
           }
         }
       }
-    }
+    },
+    "video": "YouTube Demo"
   },
   "Writing": {
     "eyebrow": "writing",

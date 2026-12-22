@@ -64,6 +64,12 @@ export const socials = [
 
 export const publishingProfiles = [
   {
+    id: "youtube",
+    label: "YouTube",
+    handle: "@itsec.meowness",
+    href: "https://www.youtube.com/@itsec.meowness",
+  },
+  {
     id: "medium",
     label: "Medium",
     handle: "@itsec.seredkina",
