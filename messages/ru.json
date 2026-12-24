@@ -133,6 +133,24 @@
     "close": "Закрыть окно",
     "laptopAlt": "Александра за ноутбуком",
     "items": {
+      "duopointer": {
+        "title": "DuoPointer",
+        "body": "Полностековая Linux (Wayland) архитектура для N независимых параллельных курсоров и ИИ-агентов без перехвата фокуса: Wayland-композитор на Rust с виртуализацией wl_seat и гибридной трансляцией в wl_touch, C++23-плагин для Hyprland и upstream-патчи в GTK 4 (!10891), Qt 6 (QTBUG-154103), Firefox (#2109586), Chromium (#600090913) и wayland-devel.",
+        "screens": {
+          "browsers": {
+            "label": "Firefox + Chromium",
+            "alt": "Шесть параллельных курсоров ИИ-агентов одновременно перетаскивают карточки и рисуют в настоящих Mozilla Firefox и Chromium внутри duopointer-compositor"
+          },
+          "swarm": {
+            "label": "Рой агентов в таблицах",
+            "alt": "Шесть цветных курсоров ИИ-агентов одновременно заполняют ячейки таблицы и обновляют графики без сброса фокуса"
+          },
+          "testbed": {
+            "label": "Chromium Multi-Pointer",
+            "alt": "Немодифицированный Chromium с шестью одновременными W3C-курсорами, двигающими ползунки и карточки"
+          }
+        }
+      },
       "fintech": {
         "title": "FinTech DevOps Lab",
         "body": "Отказоустойчивый агрегатор платежей и DevSecOps-стенд в Timeweb Cloud, полностью описанный в Terraform. HA Kubernetes (AntiAffinity, PDB, HPA 2→6), PostgreSQL 17 HA с защитой от двойных списаний по Idempotency-Key, буфер Apache Kafka (retry/DLQ), 7-этапный пайплайн Jenkins с авто-откатом и мониторинг Prometheus/Grafana/Telegram (включая контроль инодов df -i).",

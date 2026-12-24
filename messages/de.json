@@ -132,6 +132,24 @@
     "close": "Vorschau schließen",
     "laptopAlt": "Aleksandra am Laptop",
     "items": {
+      "duopointer": {
+        "title": "DuoPointer",
+        "body": "Full-Stack-Architektur für N parallele Cursor und KI-Agenten unter Linux (Wayland) ohne Fokus-Verlust: ein Rust-Wayland-Kompositor mit wl_seat-Virtualisierung und hybrider wl_touch-Übersetzung, ein C++23-Plugin für Hyprland sowie Upstream-Patches für GTK 4 (!10891), Qt 6 (QTBUG-154103), Firefox (#2109586), Chromium (#600090913) und wayland-devel.",
+        "screens": {
+          "browsers": {
+            "label": "Firefox + Chromium",
+            "alt": "Sechs gleichzeitige KI-Cursor verschieben Karten und zeichnen parallel in echtem Mozilla Firefox und Chromium im duopointer-compositor"
+          },
+          "swarm": {
+            "label": "KI-Tabellen-Schwarm",
+            "alt": "Sechs farbcodierte KI-Agenten-Cursor füllen gleichzeitig Tabellenzellen und aktualisieren Live-Diagramme ohne Fokusverlust"
+          },
+          "testbed": {
+            "label": "Chromium Multi-Pointer",
+            "alt": "Unmodifiziertes Chromium mit sechs gleichzeitigen W3C-Zeigern beim Bewegen von Reglern und Canvas-Karten"
+          }
+        }
+      },
       "fintech": {
         "title": "FinTech DevOps Lab",
         "body": "Ausfallsicherer Zahlungsaggregator und DevSecOps-Cloud-Lab, vollständig per Terraform in der Timeweb Cloud bereitgestellt. HA-Kubernetes (AntiAffinity, PDB, HPA 2→6), PostgreSQL 17 HA mit Idempotency-Key-Schutz vor Doppelabbuchungen, Apache-Kafka-Puffer (Retry/DLQ), 7-stufige Jenkins-DevSecOps-Pipeline mit Auto-Rollback sowie Prometheus/Grafana/Telegram-Alerting (inkl. df -i Inode-Überwachung).",

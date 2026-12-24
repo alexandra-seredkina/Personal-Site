@@ -103,6 +103,7 @@ export function ProjectGallery({
               alt=""
               width={current.width}
               height={current.height}
+              unoptimized={current.src.endsWith(".gif")}
               sizes="(min-width: 1024px) 520px, 100vw"
               className="size-full object-cover object-center transition duration-300 motion-safe:group-hover/shot:scale-[1.03]"
             />
@@ -111,7 +112,12 @@ export function ProjectGallery({
               className="pointer-events-none absolute inset-0 grid place-items-center bg-black/20 transition group-hover/shot:bg-black/10"
             >
               <span className="grid size-14 place-items-center rounded-full border border-white/25 bg-accent-strong/95 text-white shadow-xl shadow-black/50 transition duration-200 group-hover/shot:scale-110">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 size-6">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="ml-0.5 size-6"
+                >
                   <path d="M8 5.14v14l11-7-11-7z" />
                 </svg>
               </span>
@@ -130,6 +136,7 @@ export function ProjectGallery({
               alt=""
               width={current.width}
               height={current.height}
+              unoptimized={current.src.endsWith(".gif")}
               sizes="(min-width: 1024px) 520px, 100vw"
               className="size-full object-cover object-top transition duration-300 motion-safe:group-hover/shot:scale-[1.02]"
             />
@@ -216,6 +223,7 @@ export function ProjectGallery({
             alt={current.alt}
             width={current.width}
             height={current.height}
+            unoptimized={current.src.endsWith(".gif")}
             sizes="95vw"
             className="max-h-[calc(92dvh-9rem)] w-auto max-w-full rounded-lg object-contain"
           />

@@ -29,8 +29,9 @@ export async function Projects() {
           />
         </div>
         <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {projects.map((project) => {
+          {projects.map((project, index) => {
             const title = t(`items.${project.id}.title`);
+            const featured = projects.length % 2 === 1 && index === 0;
             const screens = project.screens.map((screen) => {
               const key = `items.${project.id}.screens.${screen.id}` as ScreenKey;
               return {
@@ -44,7 +45,7 @@ export async function Projects() {
               <Reveal
                 as="li"
                 key={project.id}
-                className="group card relative flex flex-col overflow-hidden p-5 sm:p-6 transition hover:border-accent/40"
+                className={`group card relative flex flex-col overflow-hidden p-5 sm:p-6 transition hover:border-accent/40${featured ? " lg:col-span-2" : ""}`}
               >
                 <div
                   aria-hidden="true"
