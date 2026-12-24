@@ -136,6 +136,10 @@
         "title": "DuoPointer",
         "body": "Full-Stack-Architektur für N parallele Cursor und KI-Agenten unter Linux (Wayland) ohne Fokus-Verlust: ein Rust-Wayland-Kompositor mit wl_seat-Virtualisierung und hybrider wl_touch-Übersetzung, ein C++23-Plugin für Hyprland sowie Upstream-Patches für GTK 4 (!10891), Qt 6 (QTBUG-154103), Firefox (#2109586), Chromium (#600090913) und wayland-devel.",
         "screens": {
+          "appsec": {
+            "label": "AppSec + mitmproxy",
+            "alt": "Drei parallele KI-Cursor testen gleichzeitig RBAC und IDOR in Firefox (Admin), Chromium (User B) und dem Live-HTTP-Proxy mitmweb ohne Fokusverlust"
+          },
           "browsers": {
             "label": "Firefox + Chromium",
             "alt": "Sechs gleichzeitige KI-Cursor verschieben Karten und zeichnen parallel in echtem Mozilla Firefox und Chromium im duopointer-compositor"
@@ -143,10 +147,6 @@
           "swarm": {
             "label": "KI-Tabellen-Schwarm",
             "alt": "Sechs farbcodierte KI-Agenten-Cursor füllen gleichzeitig Tabellenzellen und aktualisieren Live-Diagramme ohne Fokusverlust"
-          },
-          "testbed": {
-            "label": "Chromium Multi-Pointer",
-            "alt": "Unmodifiziertes Chromium mit sechs gleichzeitigen W3C-Zeigern beim Bewegen von Reglern und Canvas-Karten"
           }
         }
       },

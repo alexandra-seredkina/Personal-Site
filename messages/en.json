@@ -136,6 +136,10 @@
         "title": "DuoPointer",
         "body": "Full-stack Linux (Wayland) N-seat multi-cursor & multi-agent input architecture: a Rust Wayland compositor with per-client wl_seat virtualization and hybrid wl_touch translation, a C++23 Hyprland plugin, and upstream multi-seat patches submitted to GTK 4 (!10891), Qt 6 (QTBUG-154103), Firefox (#2109586), Chromium (#600090913) and wayland-devel.",
         "screens": {
+          "appsec": {
+            "label": "AppSec + mitmproxy",
+            "alt": "Three parallel AI cursors running an RBAC and IDOR testbed across Firefox (Admin), Chromium (User B), and live mitmweb HTTP proxy simultaneously"
+          },
           "browsers": {
             "label": "Firefox + Chromium",
             "alt": "Six simultaneous AI cursors dragging tasks and drawing across real Mozilla Firefox and Chromium side-by-side inside duopointer-compositor"
@@ -143,10 +147,6 @@
           "swarm": {
             "label": "AI Spreadsheet Swarm",
             "alt": "Six color-coded AI agent cursors filling spreadsheet cells and updating live charts in parallel without stealing focus"
-          },
-          "testbed": {
-            "label": "Chromium Multi-Pointer",
-            "alt": "Unmodified Chromium running six concurrent W3C pointers dragging sliders and canvas cards simultaneously"
           }
         }
       },

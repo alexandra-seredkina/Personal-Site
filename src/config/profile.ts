@@ -233,9 +233,9 @@ export const projects = [
     tags: ["Rust", "Wayland", "C++23", "Hyprland", "GTK 4", "Qt 6", "Firefox", "Chromium", "MCP"],
     links: [{ id: "source", href: "https://github.com/alexandra-seredkina/duopointer" }],
     screens: [
+      { id: "appsec", src: "/projects/duopointer-appsec.gif", width: 1120, height: 630 },
       { id: "browsers", src: "/projects/duopointer-browsers.gif", width: 960, height: 540 },
       { id: "swarm", src: "/projects/duopointer-swarm.gif", width: 960, height: 540 },
-      { id: "testbed", src: "/projects/duopointer-testbed.gif", width: 960, height: 540 },
     ],
   },
   {
